@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Caisse — Ande Défar Loyène</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#1a6b3c;--gd:#145530;--gm:#2d9b5a;--gl:#e8f5ee;--gll:#f2faf6;
+      --gold:#c8960c;--goldl:#fef8e7;--r:#c0392b;--rl:#fde8e8;
+      --bg:#f0f2f5;--card:#fff;--b:#e4e7ec;--bs:#d1d5db;
+      --t:#111827;--t2:#4b5563;--t3:#9ca3af;--rad:12px;
+      --sh:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;-webkit-font-smoothing:antialiased}
+/* SETUP */
+#setup{position:fixed;inset:0;background:#fff;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.sbox{max-width:520px;width:100%}
+.slogo{width:58px;height:58px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;border:3px solid var(--gold);margin:0 auto 16px}
+.stitle{font-size:20px;font-weight:800;text-align:center;margin-bottom:5px}
+.ssub{font-size:13px;color:var(--t2);text-align:center;margin-bottom:22px;line-height:1.6}
+.steps{background:var(--bg);border-radius:var(--rad);padding:15px 17px;margin-bottom:16px}
+.step{display:flex;gap:10px;margin-bottom:11px;align-items:flex-start}.step:last-child{margin-bottom:0}
+.sn{width:23px;height:23px;border-radius:50%;background:var(--g);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.st{font-size:13px;font-weight:600;margin-bottom:2px}.sd{font-size:12px;color:var(--t2);line-height:1.5}.sd a{color:var(--g);font-weight:600}
+.flbl{display:block;font-size:12px;font-weight:600;color:var(--t2);margin-bottom:4px}
+.fta{width:100%;padding:10px 12px;border:1px solid var(--bs);border-radius:8px;font-size:12px;font-family:monospace;min-height:95px;resize:vertical;margin-bottom:8px;outline:none}
+.fta:focus{border-color:var(--gm);box-shadow:0 0 0 3px rgba(45,155,90,.12)}
+.gbtn{width:100%;padding:13px;background:var(--g);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.gbtn:hover{background:var(--gd)}
+.emsg{background:var(--rl);color:var(--r);border-radius:8px;padding:10px 13px;font-size:13px;margin-bottom:12px;display:none}
+/* PIN */
+#pin-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1500;display:none;align-items:center;justify-content:center;padding:20px}
+#pin-modal.open{display:flex}
+.pbox{background:#fff;border-radius:20px;padding:26px 22px;width:100%;max-width:320px;text-align:center}
+.pico{font-size:34px;margin-bottom:10px;color:var(--gold)}.ptitle{font-size:16px;font-weight:700;margin-bottom:5px}
+.psub{font-size:12px;color:var(--t2);margin-bottom:18px}
+.pinp{width:100%;padding:13px;border:2px solid var(--bs);border-radius:10px;font-size:24px;font-weight:700;text-align:center;letter-spacing:8px;outline:none;font-family:monospace;margin-bottom:14px}
+.pinp:focus{border-color:var(--g)}
+.perr{font-size:12px;color:var(--r);margin-bottom:9px;display:none}
+.pbtn{width:100%;padding:12px;background:var(--g);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.pcancel{margin-top:9px;background:none;border:none;color:var(--t2);font-size:13px;cursor:pointer;font-family:inherit}
+/* LOADING */
+#loading{position:fixed;inset:0;background:rgba(255,255,255,.85);z-index:1000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.spin{width:36px;height:36px;border:3px solid var(--gl);border-top-color:var(--g);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* SYNC */
+#sync{position:fixed;top:9px;right:9px;z-index:500;padding:4px 9px;border-radius:18px;font-size:11px;font-weight:600;display:none;align-items:center;gap:4px;box-shadow:var(--sh)}
+.s-ok{background:var(--gl);color:var(--g)}.s-err{background:var(--rl);color:var(--r)}
+.sdot{width:6px;height:6px;border-radius:50%}
+/* HEADER */
+.hdr{background:var(--g);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.htop{display:flex;align-items:center;gap:10px;padding:13px 14px 11px}
+.hlogo{width:40px;height:40px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;border:2px solid rgba(255,255,255,.3);flex-shrink:0}
+.htxt h1{font-size:14px;font-weight:700;color:#fff}.htxt p{font-size:10px;color:rgba(255,255,255,.6);margin-top:1px}
+.hbtns{margin-left:auto;display:flex;gap:5px;flex-shrink:0}
+.hbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;padding:5px 10px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.hbtn:hover{background:rgba(255,255,255,.22)}
+.hbtn.gold{background:rgba(200,150,12,.3);border-color:rgba(200,150,12,.5)}
+.tabs{display:flex;overflow-x:auto;gap:1px;padding:0 8px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{padding:9px 11px;font-size:11px;font-weight:500;color:rgba(255,255,255,.55);background:transparent;border:none;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;border-radius:7px 7px 0 0;transition:.15s;display:flex;align-items:center;gap:4px}
+.tab.active{color:#fff;border-bottom-color:var(--gold);background:rgba(255,255,255,.09)}
+.tab:hover:not(.active){color:#fff;background:rgba(255,255,255,.06)}
+.tab i{font-size:13px}.lck{font-size:9px;opacity:.6}
+/* PAGES */
+.page{display:none;max-width:760px;margin:0 auto;padding:16px 13px 90px}.page.active{display:block}
+/* CARDS */
+.card{background:var(--card);border-radius:var(--rad);border:1px solid var(--b);box-shadow:var(--sh);padding:14px 16px;margin-bottom:12px}
+.ctitle{font-size:14px;font-weight:600;margin-bottom:11px}
+/* SUMMARY */
+.sumb{background:linear-gradient(135deg,var(--g) 0%,#145530 100%);border-radius:var(--rad);padding:16px 18px;margin-bottom:13px;color:#fff}
+.sbl{font-size:10px;font-weight:600;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.sbv{font-size:26px;font-weight:800;line-height:1;margin-bottom:3px}
+.sbs{font-size:11px;color:rgba(255,255,255,.6)}
+.sbrow{display:flex;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.2)}
+.sbi{flex:1}.sbil{font-size:10px;color:rgba(255,255,255,.55);margin-bottom:1px}.sbiv{font-size:12px;font-weight:700;color:#fff}
+/* BAR */
+.br{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.bl{font-size:11px;color:var(--t2);width:68px;text-align:right;flex-shrink:0}
+.bt{flex:1;height:11px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bf{height:100%;border-radius:4px}
+.bv{font-size:11px;font-weight:600;width:58px;text-align:right;flex-shrink:0}
+/* STACK */
+.stk{display:flex;height:16px;border-radius:6px;overflow:hidden;gap:2px;margin:7px 0 6px}
+.stkleg{display:flex;flex-wrap:wrap;gap:4px 11px}
+.sli{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--t2)}
+.sldot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+/* LIST */
+.shd{display:flex;justify-content:space-between;align-items:center;margin:2px 0 10px}
+.slbl{font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.4px}
+.li{background:var(--card);border:1px solid var(--b);border-radius:var(--rad);box-shadow:var(--sh);padding:11px 12px;margin-bottom:6px;display:flex;align-items:flex-start;gap:9px}
+.lic{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.lic.in{background:var(--gl);color:var(--g)}.lic.out{background:var(--rl);color:var(--r)}
+.lib{flex:1;min-width:0}
+.lin{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lim{font-size:11px;color:var(--t3);margin-top:2px}
+.la{font-size:14px;font-weight:700;white-space:nowrap}
+.la.in{color:var(--gm)}.la.out{color:var(--r)}
+.delbtn{background:none;border:none;color:var(--t3);cursor:pointer;font-size:10px;display:block;margin-top:2px;padding:0}
+.delbtn:hover{color:var(--r)}
+.editbtn{background:none;border:none;color:var(--gold);cursor:pointer;font-size:10px;display:block;margin-top:2px;padding:0}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn-g{background:var(--g);color:#fff}.btn-r{background:var(--r);color:#fff}
+.btn-ind{background:#4f46e5;color:#fff}.btn-out{background:#fff;color:var(--t2);border:1px solid var(--bs)}
+/* TOTAL */
+.trow{background:var(--gll);border:1px solid var(--gl);border-radius:var(--rad);padding:10px 14px;margin-bottom:11px;display:flex;justify-content:space-between;align-items:center}
+.tl{font-size:12px;color:var(--t2);font-weight:500}.tv{font-size:14px;font-weight:800}
+/* MODAL */
+.mover{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:600;align-items:flex-end;justify-content:center}
+.mover.open{display:flex}
+.modal{background:#fff;border-radius:20px 20px 0 0;padding:17px 17px 32px;width:100%;max-width:760px;max-height:88vh;overflow-y:auto;box-shadow:0 -8px 32px rgba(0,0,0,.15);animation:su .22s ease}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.mhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.mtitle{font-size:15px;font-weight:700}
+.xbtn{width:27px;height:27px;border-radius:50%;border:1px solid var(--b);background:var(--bg);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--t2)}
+.fr{margin-bottom:10px}
+.fin{width:100%;padding:9px 11px;border:1px solid var(--bs);border-radius:8px;font-size:14px;background:#fff;color:var(--t);outline:none;font-family:inherit}
+.fin:focus{border-color:var(--gm);box-shadow:0 0 0 3px rgba(45,155,90,.12)}
+.sbm{width:100%;padding:12px;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;margin-top:7px;color:#fff;font-family:inherit}
+/* BADGE */
+.badge{display:inline-block;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:600}
+.bg-g{background:var(--gl);color:var(--g)}
+.adm-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;font-size:11px;font-weight:700;margin-bottom:10px;border-radius:6px}
+.adm-g{background:var(--goldl);color:var(--gold);border:1px solid #f0d080}
+.adm-s{background:#fff3cd;color:#856404;border:1px solid #ffc107}
+/* COT */
+.cot-hero{background:var(--card);border-radius:var(--rad);border:1px solid var(--b);padding:18px 16px;margin-bottom:12px;text-align:center}
+.cot-hero h2{font-size:16px;font-weight:700;margin-bottom:5px}
+.cot-hero p{font-size:12px;color:var(--t2);margin-bottom:14px;line-height:1.5}
+.cot-wrap{display:flex;gap:7px;flex-wrap:wrap}
+.cot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:11px}
+.cc{border-radius:8px;padding:8px 9px;text-align:center}
+.cc-mo{font-size:10px;font-weight:600;margin-bottom:2px}
+.cc-amt{font-size:11px;font-weight:700}
+.cc.paid{background:var(--gl);color:var(--g)}.cc.unpaid{background:var(--rl);color:var(--r)}.cc.future{background:#f3f4f6;color:var(--t3)}
+.cot-stats{display:flex;gap:8px;margin-top:11px;padding-top:11px;border-top:1px solid var(--b)}
+.cs{flex:1;text-align:center}.csv{font-size:16px;font-weight:800}.csl{font-size:10px;color:var(--t3);margin-top:2px}
+/* MEMBRES */
+.mtbl{width:100%;border-collapse:collapse;font-size:12px}
+.mtbl th{padding:7px 10px;background:var(--bg);color:var(--t2);font-size:10px;font-weight:600;text-align:left;border-bottom:1px solid var(--b)}
+.mtbl td{padding:7px 10px;border-bottom:1px solid var(--b);color:var(--t)}
+.mtbl tr:last-child td{border-bottom:none}.mtbl tr:hover td{background:#fafafa}
+/* COT ADMIN */
+.cadm{overflow-x:auto}
+.cadm table{width:100%;border-collapse:collapse;font-size:11px;min-width:500px}
+.cadm th{padding:6px 8px;background:var(--bg);color:var(--t2);font-weight:600;text-align:center;border:1px solid var(--b);white-space:nowrap}
+.cadm th:first-child{text-align:left;min-width:120px}
+.cadm td{padding:6px 8px;border:1px solid var(--b);text-align:center;cursor:pointer}
+.cadm td:first-child{text-align:left;cursor:default;font-weight:600}
+.cadm td.p{background:var(--gl);color:var(--gm)}.cadm td.np{background:var(--rl);color:var(--r)}.cadm td.f{background:#f9f9f9;color:var(--t3)}
+/* SAISIE */
+.saisie-row{display:flex;align-items:center;gap:9px;padding:10px 12px;border-bottom:1px solid var(--b);transition:background .2s}
+.saisie-row:last-child{border-bottom:none}
+/* DET */
+.dc{background:var(--card);border:1px solid var(--b);border-radius:var(--rad);box-shadow:var(--sh);padding:13px 14px;margin-bottom:9px;display:flex;align-items:center;gap:11px}
+.dav{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.dn{font-size:15px;font-weight:800}.ds{font-size:11px;color:var(--t2);margin-top:2px}
+.dpb{height:4px;background:var(--bg);border-radius:2px;margin-top:7px;overflow:hidden}
+.dpf{height:100%;border-radius:2px}.dpl{font-size:10px;color:var(--t3);margin-top:2px}
+.dsol{text-align:right;flex-shrink:0}.dsolv{font-size:15px;font-weight:800}.dsoll{font-size:10px;color:var(--t3)}
+/* EMPTY */
+.empty{text-align:center;padding:36px 20px;color:var(--t3)}
+.empi{font-size:32px;margin-bottom:7px}.empt{font-size:13px;font-weight:600;color:var(--t2);margin-bottom:3px}
+/* TOAST */
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:8px 16px;border-radius:22px;font-size:13px;font-weight:500;z-index:800;box-shadow:0 4px 16px rgba(0,0,0,.25);opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+@media(max-width:420px){.page{padding:12px 9px 90px}.htop{padding:11px 11px 9px}}
+</style>
+</head>
+<body>
+<!-- SETUP -->
+<div id="setup">
+  <div class="sbox">
+    <div class="slogo">ADL</div>
+    <div class="stitle">Configuration Firebase</div>
+    <div class="ssub">Collez votre configuration Firebase pour activer la synchronisation en temps réel.</div>
+    <div class="steps">
+      <div class="step"><div class="sn">1</div><div><div class="st">Créer le projet Firebase</div><div class="sd"><a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a> → Nouveau projet "adl-caisse"</div></div></div>
+      <div class="step"><div class="sn">2</div><div><div class="st">Activer Firestore</div><div class="sd">Firestore Database → Créer → Mode test</div></div></div>
+      <div class="step"><div class="sn">3</div><div><div class="st">Copier la configuration</div><div class="sd">⚙️ Paramètres → App Web → copier firebaseConfig</div></div></div>
+    </div>
+    <div class="emsg" id="emsg"></div>
+    <label class="flbl">Collez votre firebaseConfig ici :</label>
+    <textarea class="fta" id="cfg-paste" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+    <button class="gbtn" onclick="connectFB()"><i class="ti ti-database" style="vertical-align:-2px;margin-right:5px"></i>Connecter et lancer</button>
+    <p style="text-align:center;font-size:11px;color:var(--t3);margin-top:9px">Configuration mémorisée sur cet appareil</p>
+  </div>
+</div>
+<!-- PIN MODAL -->
+<div id="pin-modal">
+  <div class="pbox">
+    <div class="pico"><i class="ti ti-lock" id="pin-ico"></i></div>
+    <div class="ptitle" id="pin-title">Espace administrateurs</div>
+    <div class="psub" id="pin-sub">Réservé aux membres du bureau.<br>Saisissez le code PIN.</div>
+    <input class="pinp" type="password" inputmode="numeric" maxlength="4" id="pin-input" placeholder="••••">
+    <div class="perr" id="pin-err">Code incorrect.</div>
+    <button class="pbtn" id="pin-btn">Confirmer</button>
+    <button class="pcancel" onclick="closePinModal()">Annuler</button>
+  </div>
+</div>
+<div id="loading"><div class="spin"></div><div style="font-size:13px;color:var(--t2)">Connexion…</div></div>
+<div id="sync" class="s-ok"><div class="sdot" style="background:var(--gm)"></div><span>En ligne</span></div>
+<!-- APP -->
+<div id="app" style="display:none">
+  <div class="hdr">
+    <div class="htop">
+      <div class="hlogo">ADL</div>
+      <div class="htxt"><h1>Ande Défar Loyène</h1><p>Caisse partagée · Temps réel</p></div>
+      <div class="hbtns">
+        <button class="hbtn" id="btn-admin" onclick="clickAdmin()"><i class="ti ti-lock" id="ico-admin"></i><span id="lbl-admin">Admin</span></button>
+        <button class="hbtn gold" id="btn-sadmin" onclick="clickSAdmin()" style="display:none"><i class="ti ti-shield-lock" id="ico-sadmin"></i><span id="lbl-sadmin">S.Admin</span></button>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="dash" onclick="setTab('dash')"><i class="ti ti-layout-dashboard"></i>Accueil</button>
+      <button class="tab" data-tab="macot" onclick="setTab('macot')"><i class="ti ti-user-check"></i>Ma cotisation</button>
+      <button class="tab" data-tab="vers" onclick="setTab('vers')"><i class="ti ti-arrow-down-circle"></i>Versements</button>
+      <button class="tab" data-tab="dep" onclick="setTab('dep')"><i class="ti ti-arrow-up-circle"></i>Dépenses</button>
+      <button class="tab" data-tab="regie" onclick="setTab('regie')"><i class="ti ti-shield-check"></i>Régie</button>
+      <button class="tab" data-tab="membres" onclick="gotoAdmin('membres')"><i class="ti ti-address-book"></i>Membres<i class="ti ti-lock lck"></i></button>
+      <button class="tab" data-tab="cotadm" onclick="gotoAdmin('cotadm')"><i class="ti ti-calendar-check"></i>Cotisations<i class="ti ti-lock lck"></i></button>
+    </div>
+  </div>
+  <div id="page-dash"    class="page active"></div>
+  <div id="page-macot"  class="page"></div>
+  <div id="page-vers"   class="page"></div>
+  <div id="page-dep"    class="page"></div>
+  <div id="page-regie"  class="page"></div>
+  <div id="page-membres"class="page"></div>
+  <div id="page-cotadm" class="page"></div>
+</div>
+<!-- MODAL VERSEMENT -->
+<div class="mover" id="mv" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div class="mhdr"><div class="mtitle"><i class="ti ti-arrow-down-circle" style="color:var(--g);margin-right:5px"></i>Nouveau versement</div><button class="xbtn" onclick="document.getElementById('mv').classList.remove('open')">×</button></div>
+    <div class="fr"><label class="flbl">Date</label><input class="fin" type="date" id="vd"></div>
+    <div class="fr"><label class="flbl">Lieu / Événement</label><input class="fin" type="text" id="vl" placeholder="Ex: Ben Barak chez Baye Cheikh Lô"></div>
+    <div class="fr"><label class="flbl">Montant (FCFA)</label><input class="fin" type="number" id="vm" min="0"></div>
+    <div class="fr"><label class="flbl">Régie</label><select class="fin" id="vdet"></select></div>
+    <div class="fr"><label class="flbl">Mode</label><select class="fin" id="vmod"><option>Espèces</option><option>Wave</option><option>Orange Money</option><option>Free Money</option><option>Virement</option></select></div>
+    <div class="fr"><label class="flbl">Observations</label><input class="fin" type="text" id="vob" placeholder="(facultatif)"></div>
+    <button class="sbm" style="background:var(--g)" onclick="subV()">Enregistrer</button>
+  </div>
+</div>
+<!-- MODAL DÉPENSE -->
+<div class="mover" id="md" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div class="mhdr"><div class="mtitle"><i class="ti ti-arrow-up-circle" style="color:var(--r);margin-right:5px"></i>Nouvelle dépense</div><button class="xbtn" onclick="document.getElementById('md').classList.remove('open')">×</button></div>
+    <div class="fr"><label class="flbl">Date (facultatif)</label><input class="fin" type="date" id="dd"></div>
+    <div class="fr"><label class="flbl">Motif / Intitulé</label><input class="fin" type="text" id="dm" placeholder="Ex: Achat matériel"></div>
+    <div class="fr"><label class="flbl">Montant (FCFA)</label><input class="fin" type="number" id="dmt" min="0"></div>
+    <div class="fr"><label class="flbl">Décaissé par</label><select class="fin" id="ddet"></select></div>
+    <div class="fr"><label class="flbl">Justificatif ?</label><select class="fin" id="djus"><option value="oui">Oui</option><option value="non">Non</option></select></div>
+    <button class="sbm" style="background:var(--r)" onclick="subD()">Enregistrer</button>
+  </div>
+</div>
+<!-- MODAL EDIT DÉPENSE (supra admin) -->
+<div class="mover" id="med" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div class="mhdr"><div class="mtitle"><i class="ti ti-edit" style="color:#856404;margin-right:5px"></i>Modifier la dépense</div><button class="xbtn" onclick="document.getElementById('med').classList.remove('open')">×</button></div>
+    <input type="hidden" id="ed-id">
+    <div class="fr"><label class="flbl">Date (facultatif)</label><input class="fin" type="date" id="ed-date"></div>
+    <div class="fr"><label class="flbl">Motif</label><input class="fin" type="text" id="ed-motif"></div>
+    <div class="fr"><label class="flbl">Montant (FCFA)</label><input class="fin" type="number" id="ed-montant" min="0"></div>
+    <div class="fr"><label class="flbl">Décaissé par</label><select class="fin" id="ed-det"></select></div>
+    <div class="fr"><label class="flbl">Justificatif ?</label><select class="fin" id="ed-justif"><option value="oui">Oui</option><option value="non">Non</option></select></div>
+    <button class="sbm" style="background:#856404" onclick="subEditDep()">Enregistrer les modifications</button>
+  </div>
+</div>
+<!-- MODAL MEMBRE -->
+<div class="mover" id="mm" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div class="mhdr"><div class="mtitle"><i class="ti ti-user-plus" style="color:#4f46e5;margin-right:5px"></i>Ajouter un membre</div><button class="xbtn" onclick="document.getElementById('mm').classList.remove('open')">×</button></div>
+    <div class="fr"><label class="flbl">Prénom et Nom</label><input class="fin" type="text" id="mnom" placeholder="Ex: Ibrahima NDIAYE"></div>
+    <div class="fr"><label class="flbl">Lieu de résidence</label><input class="fin" type="text" id="mlieu" placeholder="Ex: Dakar, Mbour, Italie…"></div>
+    <div class="fr"><label class="flbl">Téléphone</label><input class="fin" type="tel" id="mtel" placeholder="Ex: 77 123 45 67"></div>
+    <div class="fr"><label class="flbl">Mois d'adhésion</label><input class="fin" type="month" id="madh"></div>
+    <button class="sbm" style="background:#4f46e5" onclick="subM()">Ajouter</button>
+  </div>
+</div>
+<!-- MODAL IMPORT MEMBRES -->
+<div class="mover" id="mimport" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div class="mhdr"><div class="mtitle"><i class="ti ti-file-upload" style="color:#4f46e5;margin-right:5px"></i>Import en masse</div><button class="xbtn" onclick="document.getElementById('mimport').classList.remove('open')">×</button></div>
+    <p style="font-size:12px;color:var(--t2);margin-bottom:12px;line-height:1.6">Collez votre liste (un membre par ligne) :<br><code style="background:var(--bg);padding:2px 5px;border-radius:4px">Prénom NOM</code> ou <code style="background:var(--bg);padding:2px 5px;border-radius:4px">Prénom NOM ; téléphone</code></p>
+    <div class="fr"><label class="flbl">Mois d'adhésion par défaut</label><input class="fin" type="month" id="i-adh"></div>
+    <div class="fr"><label class="flbl">Liste des membres</label><textarea class="fin" id="i-list" style="min-height:120px;resize:vertical" placeholder="Ibrahima NDIAYE&#10;Fatou DIALLO ; 77 123 45 67&#10;Mamadou FALL"></textarea></div>
+    <div id="i-preview" style="font-size:12px;color:var(--t2);margin-bottom:6px"></div>
+    <button class="sbm" style="background:#4f46e5" onclick="importMembres()">Importer</button>
+  </div>
+</div>
+<!-- MODAL PARAMS -->
+<div class="mover" id="mcfg" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div class="mhdr"><div class="mtitle"><i class="ti ti-settings" style="color:var(--gold);margin-right:5px"></i>Paramètres</div><button class="xbtn" onclick="document.getElementById('mcfg').classList.remove('open')">×</button></div>
+    <div class="fr"><label class="flbl">Montant cotisation mensuelle (FCFA)</label><input class="fin" type="number" id="cfg-amt" min="0"></div>
+    <div class="fr"><label class="flbl">PIN admin (4 chiffres)</label><input class="fin" type="password" inputmode="numeric" maxlength="4" id="cfg-pin" placeholder="Vide = inchangé"></div>
+    <div class="fr"><label class="flbl">PIN supra admin — vous seul (4 chiffres)</label><input class="fin" type="password" inputmode="numeric" maxlength="4" id="cfg-superpin" placeholder="Vide = inchangé"></div>
+    <button class="sbm" style="background:var(--gold)" onclick="saveCfg()">Enregistrer</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script>
+const SEED_MEMBRES = [
+  {id:"m001",nom:"Ousseynou DIAW",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m002",nom:"Assane DIOP",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m003",nom:"Abdoulaye FALL",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m004",nom:"Alla Gueye FALL",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m005",nom:"Galaye FALL",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m006",nom:"Mame Gor FALL",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m007",nom:"Mayacine FALL",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m008",nom:"Ndiassé FALL",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m009",nom:"Pape (Absa) FALL",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m010",nom:"Ameth (Baye Sylla) GAYE",lieu:"Touba",adhesion:"2026-01"},
+  {id:"m011",nom:"Babacar GAYE",lieu:"Chine",adhesion:"2026-01"},
+  {id:"m012",nom:"Mame Gor GAYE",lieu:"Mbour",adhesion:"2026-01"},
+  {id:"m013",nom:"Moustapha GAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m014",nom:"Moustapha (Papa) GAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m015",nom:"Papa GAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m016",nom:"Papa (Ya Rokh) GAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m017",nom:"Sidy GAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m018",nom:"Sidy (Pape Sy) GAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m019",nom:"Mbaye KAÏRE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m020",nom:"Ibrahima LEYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m021",nom:"Papa LEYE",lieu:"Loyene",adhesion:"2026-01"},
+  {id:"m022",nom:"Talla LEYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m023",nom:"Abdou LO",lieu:"Italie",adhesion:"2026-01"},
+  {id:"m024",nom:"Abdoulaye (Nar) LO",lieu:"Loyene",adhesion:"2026-01"},
+  {id:"m025",nom:"Adama (Baye Cheikh) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m026",nom:"Adama (boutique) LO",lieu:"Loyene",adhesion:"2026-01"},
+  {id:"m027",nom:"Ahmed Bachir LO",lieu:"Italie",adhesion:"2026-01"},
+  {id:"m028",nom:"Ameth (Baye Sira) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m029",nom:"Ameth (Seynabou Touré) LO",lieu:"Loyene",adhesion:"2026-01"},
+  {id:"m030",nom:"Ass (Meïssa) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m031",nom:"Babacar LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m032",nom:"Badiene Maguette LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m033",nom:"Baye Cheikh (Ben Barak) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m034",nom:"Baye Cheikh (Bineta) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m035",nom:"Baye Masse LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m036",nom:"Baye Mayacine LO",lieu:"France",adhesion:"2026-01"},
+  {id:"m037",nom:"Baye Ousmane LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m038",nom:"Cheikh (Baye Adama) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m039",nom:"Cheikh (Baye Iba) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m040",nom:"Cheikh (Baye Mayacine) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m041",nom:"Cheikh (Baye Talla) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m042",nom:"Ndiol LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m043",nom:"El Hadji (Baye Ngagne) LO",lieu:"Brésil",adhesion:"2026-01"},
+  {id:"m044",nom:"Gora LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m045",nom:"Ibrahima LO",lieu:"Italie",adhesion:"2026-01"},
+  {id:"m046",nom:"Ibrahima (Meïssa) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m047",nom:"Khalifa (Baye Sira) LO",lieu:"Mbour",adhesion:"2026-01"},
+  {id:"m048",nom:"Macoumba (Kab) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m049",nom:"Madické LO",lieu:"Loyene",adhesion:"2026-01"},
+  {id:"m050",nom:"Malick (Cheikh) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m051",nom:"Mame Gor LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m052",nom:"Mansour (Baye Adama) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m053",nom:"Mayacine (Baye Cheikh Bineta) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m054",nom:"Mayacine (Magatte) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m055",nom:"Mbaye LO",lieu:"Loyene",adhesion:"2026-01"},
+  {id:"m056",nom:"Mbaye (Rabb) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m057",nom:"Modou (Gueye) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m058",nom:"Modou (Meïssa) LO",lieu:"Loyene",adhesion:"2026-01"},
+  {id:"m059",nom:"Mor (Baye Adama) LO",lieu:"Italie",adhesion:"2026-01"},
+  {id:"m060",nom:"Mor (Baye Cheikh) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m061",nom:"Mor (Baye Sira) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m062",nom:"Mouhamed (Cheikh) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m063",nom:"Mouhamed (Diadia) LO",lieu:"Italie",adhesion:"2026-01"},
+  {id:"m064",nom:"Moustapha (Baye Ngagne) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m065",nom:"Moustapha (Baye Sira) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m066",nom:"Moustapha (Iba) LO",lieu:"Italie",adhesion:"2026-01"},
+  {id:"m067",nom:"Moustapha (Mbaye) LO",lieu:"USA",adhesion:"2026-01"},
+  {id:"m068",nom:"Ndiaga (Sarr) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m069",nom:"Ngouda LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m070",nom:"Ousmane (Codou) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m071",nom:"Pape Demba LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m072",nom:"Pape Demba (Baye Iba) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m073",nom:"Pape Gueye LO",lieu:"Italie",adhesion:"2026-01"},
+  {id:"m074",nom:"Talla (Amy Fall) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m075",nom:"Talla (Nogaye) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m076",nom:"Alé NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m077",nom:"Alé (Serigne Abdou) NDIAYE",lieu:"Mbour",adhesion:"2026-01"},
+  {id:"m078",nom:"Alla Gueye NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m079",nom:"Amadou NDIAYE",lieu:"Mbour",adhesion:"2026-01"},
+  {id:"m080",nom:"Amar NDIAYE",lieu:"Argentine",adhesion:"2026-01"},
+  {id:"m081",nom:"Amdy NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m082",nom:"Assane NDIAYE",lieu:"Italie",adhesion:"2026-01"},
+  {id:"m083",nom:"Aziz NDIAYE",lieu:"Mbour",adhesion:"2026-01"},
+  {id:"m084",nom:"Bada (Gaye) Laye NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m085",nom:"Bada (Gaye) Mandiaye NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m086",nom:"Badara (Baye Magatte) NDIAYE",lieu:"Brésil",adhesion:"2026-01"},
+  {id:"m087",nom:"Bathie (Dial LO) NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m088",nom:"Bathie (Khady GAYE) NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m089",nom:"Baye Demba (Moussa) NDIAYE",lieu:"Mbour",adhesion:"2026-01"},
+  {id:"m090",nom:"Cheikh (Baye Alioune) NDIAYE",lieu:"Italie",adhesion:"2026-01"},
+  {id:"m091",nom:"Cheikh (Baye Ndiaga) NDIAYE",lieu:"Touba",adhesion:"2026-01"},
+  {id:"m092",nom:"Cheikh (Fatou LO) NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m093",nom:"Cheikh (Ya Khady) NDIAYE",lieu:"Mbour",adhesion:"2026-01"},
+  {id:"m094",nom:"El Hadji (Talla) NDIAYE",lieu:"Argentine",adhesion:"2026-01"},
+  {id:"m095",nom:"El Hadji Ndaraw NDIAYE",lieu:"Touba",adhesion:"2026-01"},
+  {id:"m096",nom:"Khalifa (Oustaz) NDIAYE",lieu:"Loyene",adhesion:"2026-01"},
+  {id:"m097",nom:"Magatte NDIAYE",lieu:"Touba",adhesion:"2026-01"},
+  {id:"m098",nom:"Mansour NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m099",nom:"Mbaye (Diakhaté) NDIAYE",lieu:"Italie",adhesion:"2026-01"},
+  {id:"m100",nom:"Mbaye (Fatou Youm) NDIAYE",lieu:"France",adhesion:"2026-01"},
+  {id:"m101",nom:"Mbaye NDIAYE",lieu:"Touba",adhesion:"2026-01"},
+  {id:"m102",nom:"Mbaye Gueye NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m103",nom:"Mbaye Leye NDIAYE",lieu:"Mbour",adhesion:"2026-01"},
+  {id:"m104",nom:"Modou (Ndiaga) NDIAYE",lieu:"Anglais",adhesion:"2026-01"},
+  {id:"m105",nom:"Mor (Faye) NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m106",nom:"Mor (Gueye) NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m107",nom:"Mor Bigué NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m108",nom:"Mor Talla NDIAYE",lieu:"USA",adhesion:"2026-01"},
+  {id:"m109",nom:"Moussa NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m110",nom:"Moustapha (Ndèye Gaye) NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m111",nom:"Ousmane (Codou) NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m112",nom:"Pape (Mamelle) NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m113",nom:"Pape (Mandiaye) NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m114",nom:"Pape (Talla) NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m115",nom:"Pape (Ya Khady) NDIAYE",lieu:"Mbour",adhesion:"2026-01"},
+  {id:"m116",nom:"Pape El Hadji NDIAYE",lieu:"Italie",adhesion:"2026-01"},
+  {id:"m117",nom:"Pape LO NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m118",nom:"Pape Ousmane (Fatou Leye) NDIAYE",lieu:"Touba",adhesion:"2026-01"},
+  {id:"m119",nom:"Serigne Abdou NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m120",nom:"Sylla NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m121",nom:"Talla (Moussa) NDIAYE",lieu:"Mbour",adhesion:"2026-01"},
+  {id:"m122",nom:"Talla (Binetou Sarr) NDIAYE",lieu:"Loyene",adhesion:"2026-01"},
+  {id:"m123",nom:"Talla (Fatou Youm) NDIAYE",lieu:"Touba",adhesion:"2026-01"},
+  {id:"m124",nom:"Talla (Lotteu) NDIAYE",lieu:"Mbour",adhesion:"2026-01"},
+  {id:"m125",nom:"Bada (Ya Maty) NDIAYE",lieu:"Mbour",adhesion:"2026-01"},
+  {id:"m126",nom:"Abdoulaye NDOYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m127",nom:"Baye Bada (Ngagne) NDOYE",lieu:"Loyene",adhesion:"2026-01"},
+  {id:"m128",nom:"Cheikh (Modou Fall) NDOYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m129",nom:"Doudou NDOYE",lieu:"Loyene",adhesion:"2026-01"},
+  {id:"m130",nom:"Khalifa NDOYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m131",nom:"Mbaye NDOYE",lieu:"Brésil",adhesion:"2026-01"},
+  {id:"m132",nom:"Mbissine NDOYE",lieu:"Italie",adhesion:"2026-01"},
+  {id:"m133",nom:"Modou Fall NDOYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m134",nom:"Mouhamed (Baye Alla) NDOYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m135",nom:"Ngagne NDOYE",lieu:"Loyene",adhesion:"2026-01"},
+  {id:"m136",nom:"Ngagne Demba NDOYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m137",nom:"Cheikh Gueye NIDAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m138",nom:"Mbaye SECK",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m139",nom:"Baye Modou THIAM",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m140",nom:"Cheikh DIOP",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m141",nom:"Mbacké NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m142",nom:"Bathie NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m143",nom:"El Hadji (Mariama) LO",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m144",nom:"Mbaye (Mandiaye) NDIAYE",lieu:"Dakar",adhesion:"2026-01"},
+  {id:"m145",nom:"Pape (Isseu) FALL",lieu:"Dakar",adhesion:"2026-01"}
+];
+
+const SEED_COTISATIONS = [
+  {membreId:"m001",membreNom:"Ousseynou DIAW",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m002",membreNom:"Assane DIOP",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m002",membreNom:"Assane DIOP",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m003",membreNom:"Abdoulaye FALL",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m004",membreNom:"Alla Gueye FALL",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m004",membreNom:"Alla Gueye FALL",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m004",membreNom:"Alla Gueye FALL",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m005",membreNom:"Galaye FALL",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m005",membreNom:"Galaye FALL",mois:"2026-03",paye:true,montant:6000},
+  {membreId:"m005",membreNom:"Galaye FALL",mois:"2026-06",paye:true,montant:4000},
+  {membreId:"m006",membreNom:"Mame Gor FALL",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m007",membreNom:"Mayacine FALL",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m007",membreNom:"Mayacine FALL",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m007",membreNom:"Mayacine FALL",mois:"2026-05",paye:true,montant:5000},
+  {membreId:"m007",membreNom:"Mayacine FALL",mois:"2026-06",paye:true,montant:3000},
+  {membreId:"m009",membreNom:"Pape (Absa) FALL",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m009",membreNom:"Pape (Absa) FALL",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m009",membreNom:"Pape (Absa) FALL",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m010",membreNom:"Ameth (Baye Sylla) GAYE",mois:"2026-02",paye:true,montant:3000},
+  {membreId:"m010",membreNom:"Ameth (Baye Sylla) GAYE",mois:"2026-03",paye:true,montant:1000},
+  {membreId:"m010",membreNom:"Ameth (Baye Sylla) GAYE",mois:"2026-05",paye:true,montant:1000},
+  {membreId:"m010",membreNom:"Ameth (Baye Sylla) GAYE",mois:"2026-06",paye:true,montant:1000},
+  {membreId:"m011",membreNom:"Babacar GAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m012",membreNom:"Mame Gor GAYE",mois:"2026-03",paye:true,montant:4000},
+  {membreId:"m014",membreNom:"Moustapha (Papa) GAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m015",membreNom:"Papa GAYE",mois:"2026-02",paye:true,montant:15000},
+  {membreId:"m015",membreNom:"Papa GAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m015",membreNom:"Papa GAYE",mois:"2026-06",paye:true,montant:5000},
+  {membreId:"m016",membreNom:"Papa (Ya Rokh) GAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m016",membreNom:"Papa (Ya Rokh) GAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m017",membreNom:"Sidy GAYE",mois:"2026-02",paye:true,montant:6000},
+  {membreId:"m017",membreNom:"Sidy GAYE",mois:"2026-05",paye:true,montant:6000},
+  {membreId:"m017",membreNom:"Sidy GAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m018",membreNom:"Sidy (Pape Sy) GAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m018",membreNom:"Sidy (Pape Sy) GAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m018",membreNom:"Sidy (Pape Sy) GAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m018",membreNom:"Sidy (Pape Sy) GAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m019",membreNom:"Mbaye KAÏRE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m020",membreNom:"Ibrahima LEYE",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m020",membreNom:"Ibrahima LEYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m020",membreNom:"Ibrahima LEYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m020",membreNom:"Ibrahima LEYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m021",membreNom:"Papa LEYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m022",membreNom:"Talla LEYE",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m022",membreNom:"Talla LEYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m022",membreNom:"Talla LEYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m022",membreNom:"Talla LEYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m024",membreNom:"Abdoulaye (Nar) LO",mois:"2026-03",paye:true,montant:4000},
+  {membreId:"m025",membreNom:"Adama (Baye Cheikh) LO",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m025",membreNom:"Adama (Baye Cheikh) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m026",membreNom:"Adama (boutique) LO",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m026",membreNom:"Adama (boutique) LO",mois:"2026-03",paye:true,montant:4000},
+  {membreId:"m026",membreNom:"Adama (boutique) LO",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m026",membreNom:"Adama (boutique) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m027",membreNom:"Ahmed Bachir LO",mois:"2026-02",paye:true,montant:26000},
+  {membreId:"m027",membreNom:"Ahmed Bachir LO",mois:"2026-06",paye:true,montant:10000},
+  {membreId:"m028",membreNom:"Ameth (Baye Sira) LO",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m028",membreNom:"Ameth (Baye Sira) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m028",membreNom:"Ameth (Baye Sira) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m029",membreNom:"Ameth (Seynabou Touré) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m030",membreNom:"Ass (Meïssa) LO",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m030",membreNom:"Ass (Meïssa) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m030",membreNom:"Ass (Meïssa) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m031",membreNom:"Babacar LO",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m031",membreNom:"Babacar LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m031",membreNom:"Babacar LO",mois:"2026-06",paye:true,montant:5000},
+  {membreId:"m032",membreNom:"Badiene Maguette LO",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m032",membreNom:"Badiene Maguette LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m033",membreNom:"Baye Cheikh (Ben Barak) LO",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m033",membreNom:"Baye Cheikh (Ben Barak) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m033",membreNom:"Baye Cheikh (Ben Barak) LO",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m033",membreNom:"Baye Cheikh (Ben Barak) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m034",membreNom:"Baye Cheikh (Bineta) LO",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m034",membreNom:"Baye Cheikh (Bineta) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m034",membreNom:"Baye Cheikh (Bineta) LO",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m035",membreNom:"Baye Masse LO",mois:"2026-02",paye:true,montant:1000},
+  {membreId:"m035",membreNom:"Baye Masse LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m035",membreNom:"Baye Masse LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m036",membreNom:"Baye Mayacine LO",mois:"2026-02",paye:true,montant:5000},
+  {membreId:"m036",membreNom:"Baye Mayacine LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m036",membreNom:"Baye Mayacine LO",mois:"2026-06",paye:true,montant:3000},
+  {membreId:"m037",membreNom:"Baye Ousmane LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m037",membreNom:"Baye Ousmane LO",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m037",membreNom:"Baye Ousmane LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m038",membreNom:"Cheikh (Baye Adama) LO",mois:"2026-03",paye:true,montant:5000},
+  {membreId:"m039",membreNom:"Cheikh (Baye Iba) LO",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m039",membreNom:"Cheikh (Baye Iba) LO",mois:"2026-03",paye:true,montant:4000},
+  {membreId:"m040",membreNom:"Cheikh (Baye Mayacine) LO",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m040",membreNom:"Cheikh (Baye Mayacine) LO",mois:"2026-03",paye:true,montant:3000},
+  {membreId:"m040",membreNom:"Cheikh (Baye Mayacine) LO",mois:"2026-05",paye:true,montant:4000},
+  {membreId:"m040",membreNom:"Cheikh (Baye Mayacine) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m041",membreNom:"Cheikh (Baye Talla) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m042",membreNom:"Ndiol LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m042",membreNom:"Ndiol LO",mois:"2026-06",paye:true,montant:4000},
+  {membreId:"m043",membreNom:"El Hadji (Baye Ngagne) LO",mois:"2026-03",paye:true,montant:12000},
+  {membreId:"m044",membreNom:"Gora LO",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m044",membreNom:"Gora LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m044",membreNom:"Gora LO",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m044",membreNom:"Gora LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m046",membreNom:"Ibrahima (Meïssa) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m047",membreNom:"Khalifa (Baye Sira) LO",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m047",membreNom:"Khalifa (Baye Sira) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m047",membreNom:"Khalifa (Baye Sira) LO",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m047",membreNom:"Khalifa (Baye Sira) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m048",membreNom:"Macoumba (Kab) LO",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m048",membreNom:"Macoumba (Kab) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m048",membreNom:"Macoumba (Kab) LO",mois:"2026-06",paye:true,montant:6000},
+  {membreId:"m049",membreNom:"Madické LO",mois:"2026-02",paye:true,montant:12000},
+  {membreId:"m049",membreNom:"Madické LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m050",membreNom:"Malick (Cheikh) LO",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m050",membreNom:"Malick (Cheikh) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m050",membreNom:"Malick (Cheikh) LO",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m050",membreNom:"Malick (Cheikh) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m051",membreNom:"Mame Gor LO",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m051",membreNom:"Mame Gor LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m052",membreNom:"Mansour (Baye Adama) LO",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m052",membreNom:"Mansour (Baye Adama) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m052",membreNom:"Mansour (Baye Adama) LO",mois:"2026-05",paye:true,montant:4000},
+  {membreId:"m052",membreNom:"Mansour (Baye Adama) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m053",membreNom:"Mayacine (Baye Cheikh Bineta) LO",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m053",membreNom:"Mayacine (Baye Cheikh Bineta) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m053",membreNom:"Mayacine (Baye Cheikh Bineta) LO",mois:"2026-06",paye:true,montant:5000},
+  {membreId:"m054",membreNom:"Mayacine (Magatte) LO",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m054",membreNom:"Mayacine (Magatte) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m054",membreNom:"Mayacine (Magatte) LO",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m054",membreNom:"Mayacine (Magatte) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m055",membreNom:"Mbaye LO",mois:"2026-03",paye:true,montant:1000},
+  {membreId:"m055",membreNom:"Mbaye LO",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m056",membreNom:"Mbaye (Rabb) LO",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m056",membreNom:"Mbaye (Rabb) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m056",membreNom:"Mbaye (Rabb) LO",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m056",membreNom:"Mbaye (Rabb) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m057",membreNom:"Modou (Gueye) LO",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m057",membreNom:"Modou (Gueye) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m057",membreNom:"Modou (Gueye) LO",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m057",membreNom:"Modou (Gueye) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m058",membreNom:"Modou (Meïssa) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m059",membreNom:"Mor (Baye Adama) LO",mois:"2026-06",paye:true,montant:10000},
+  {membreId:"m060",membreNom:"Mor (Baye Cheikh) LO",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m060",membreNom:"Mor (Baye Cheikh) LO",mois:"2026-03",paye:true,montant:5000},
+  {membreId:"m060",membreNom:"Mor (Baye Cheikh) LO",mois:"2026-05",paye:true,montant:4000},
+  {membreId:"m060",membreNom:"Mor (Baye Cheikh) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m061",membreNom:"Mor (Baye Sira) LO",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m061",membreNom:"Mor (Baye Sira) LO",mois:"2026-03",paye:true,montant:4000},
+  {membreId:"m061",membreNom:"Mor (Baye Sira) LO",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m061",membreNom:"Mor (Baye Sira) LO",mois:"2026-06",paye:true,montant:5000},
+  {membreId:"m062",membreNom:"Mouhamed (Cheikh) LO",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m062",membreNom:"Mouhamed (Cheikh) LO",mois:"2026-03",paye:true,montant:5000},
+  {membreId:"m063",membreNom:"Mouhamed (Diadia) LO",mois:"2026-02",paye:true,montant:10000},
+  {membreId:"m064",membreNom:"Moustapha (Baye Ngagne) LO",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m064",membreNom:"Moustapha (Baye Ngagne) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m064",membreNom:"Moustapha (Baye Ngagne) LO",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m064",membreNom:"Moustapha (Baye Ngagne) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m067",membreNom:"Moustapha (Mbaye) LO",mois:"2026-02",paye:true,montant:5000},
+  {membreId:"m068",membreNom:"Ndiaga (Sarr) LO",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m068",membreNom:"Ndiaga (Sarr) LO",mois:"2026-05",paye:true,montant:4000},
+  {membreId:"m068",membreNom:"Ndiaga (Sarr) LO",mois:"2026-06",paye:true,montant:4000},
+  {membreId:"m069",membreNom:"Ngouda LO",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m069",membreNom:"Ngouda LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m069",membreNom:"Ngouda LO",mois:"2026-05",paye:true,montant:1500},
+  {membreId:"m069",membreNom:"Ngouda LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m070",membreNom:"Ousmane (Codou) LO",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m070",membreNom:"Ousmane (Codou) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m070",membreNom:"Ousmane (Codou) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m071",membreNom:"Pape Demba LO",mois:"2026-02",paye:true,montant:10000},
+  {membreId:"m071",membreNom:"Pape Demba LO",mois:"2026-03",paye:true,montant:7000},
+  {membreId:"m071",membreNom:"Pape Demba LO",mois:"2026-05",paye:true,montant:10000},
+  {membreId:"m071",membreNom:"Pape Demba LO",mois:"2026-06",paye:true,montant:5000},
+  {membreId:"m072",membreNom:"Pape Demba (Baye Iba) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m073",membreNom:"Pape Gueye LO",mois:"2026-02",paye:true,montant:7000},
+  {membreId:"m073",membreNom:"Pape Gueye LO",mois:"2026-06",paye:true,montant:5000},
+  {membreId:"m074",membreNom:"Talla (Amy Fall) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m074",membreNom:"Talla (Amy Fall) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m075",membreNom:"Talla (Nogaye) LO",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m075",membreNom:"Talla (Nogaye) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m076",membreNom:"Alé NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m076",membreNom:"Alé NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m076",membreNom:"Alé NDIAYE",mois:"2026-05",paye:true,montant:1000},
+  {membreId:"m076",membreNom:"Alé NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m077",membreNom:"Alé (Serigne Abdou) NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m077",membreNom:"Alé (Serigne Abdou) NDIAYE",mois:"2026-03",paye:true,montant:1000},
+  {membreId:"m077",membreNom:"Alé (Serigne Abdou) NDIAYE",mois:"2026-05",paye:true,montant:1000},
+  {membreId:"m078",membreNom:"Alla Gueye NDIAYE",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m078",membreNom:"Alla Gueye NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m078",membreNom:"Alla Gueye NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m078",membreNom:"Alla Gueye NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m079",membreNom:"Amadou NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m079",membreNom:"Amadou NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m079",membreNom:"Amadou NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m079",membreNom:"Amadou NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m081",membreNom:"Amdy NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m081",membreNom:"Amdy NDIAYE",mois:"2026-06",paye:true,montant:5000},
+  {membreId:"m082",membreNom:"Assane NDIAYE",mois:"2026-06",paye:true,montant:10000},
+  {membreId:"m083",membreNom:"Aziz NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m083",membreNom:"Aziz NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m083",membreNom:"Aziz NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m083",membreNom:"Aziz NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m084",membreNom:"Bada (Gaye) Laye NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m084",membreNom:"Bada (Gaye) Laye NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m085",membreNom:"Bada (Gaye) Mandiaye NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m086",membreNom:"Badara (Baye Magatte) NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m086",membreNom:"Badara (Baye Magatte) NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m086",membreNom:"Badara (Baye Magatte) NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m086",membreNom:"Badara (Baye Magatte) NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m087",membreNom:"Bathie (Dial LO) NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m087",membreNom:"Bathie (Dial LO) NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m087",membreNom:"Bathie (Dial LO) NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m087",membreNom:"Bathie (Dial LO) NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m088",membreNom:"Bathie (Khady GAYE) NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m089",membreNom:"Baye Demba (Moussa) NDIAYE",mois:"2026-02",paye:true,montant:1000},
+  {membreId:"m089",membreNom:"Baye Demba (Moussa) NDIAYE",mois:"2026-03",paye:true,montant:1000},
+  {membreId:"m089",membreNom:"Baye Demba (Moussa) NDIAYE",mois:"2026-05",paye:true,montant:1000},
+  {membreId:"m089",membreNom:"Baye Demba (Moussa) NDIAYE",mois:"2026-06",paye:true,montant:1000},
+  {membreId:"m091",membreNom:"Cheikh (Baye Ndiaga) NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m091",membreNom:"Cheikh (Baye Ndiaga) NDIAYE",mois:"2026-03",paye:true,montant:4000},
+  {membreId:"m092",membreNom:"Cheikh (Fatou LO) NDIAYE",mois:"2026-02",paye:true,montant:5000},
+  {membreId:"m092",membreNom:"Cheikh (Fatou LO) NDIAYE",mois:"2026-03",paye:true,montant:4000},
+  {membreId:"m092",membreNom:"Cheikh (Fatou LO) NDIAYE",mois:"2026-06",paye:true,montant:5000},
+  {membreId:"m093",membreNom:"Cheikh (Ya Khady) NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m093",membreNom:"Cheikh (Ya Khady) NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m093",membreNom:"Cheikh (Ya Khady) NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m093",membreNom:"Cheikh (Ya Khady) NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m095",membreNom:"El Hadji Ndaraw NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m095",membreNom:"El Hadji Ndaraw NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m095",membreNom:"El Hadji Ndaraw NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m095",membreNom:"El Hadji Ndaraw NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m097",membreNom:"Magatte NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m097",membreNom:"Magatte NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m097",membreNom:"Magatte NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m097",membreNom:"Magatte NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m098",membreNom:"Mansour NDIAYE",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m098",membreNom:"Mansour NDIAYE",mois:"2026-03",paye:true,montant:4000},
+  {membreId:"m098",membreNom:"Mansour NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m098",membreNom:"Mansour NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m099",membreNom:"Mbaye (Diakhaté) NDIAYE",mois:"2026-02",paye:true,montant:24000},
+  {membreId:"m101",membreNom:"Mbaye NDIAYE",mois:"2026-02",paye:true,montant:6000},
+  {membreId:"m101",membreNom:"Mbaye NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m101",membreNom:"Mbaye NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m102",membreNom:"Mbaye Gueye NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m103",membreNom:"Mbaye Leye NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m103",membreNom:"Mbaye Leye NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m103",membreNom:"Mbaye Leye NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m105",membreNom:"Mor (Faye) NDIAYE",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m105",membreNom:"Mor (Faye) NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m105",membreNom:"Mor (Faye) NDIAYE",mois:"2026-05",paye:true,montant:4000},
+  {membreId:"m105",membreNom:"Mor (Faye) NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m106",membreNom:"Mor (Gueye) NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m107",membreNom:"Mor Bigué NDIAYE",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m107",membreNom:"Mor Bigué NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m107",membreNom:"Mor Bigué NDIAYE",mois:"2026-05",paye:true,montant:4000},
+  {membreId:"m107",membreNom:"Mor Bigué NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m109",membreNom:"Moussa NDIAYE",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m109",membreNom:"Moussa NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m109",membreNom:"Moussa NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m110",membreNom:"Moustapha (Ndèye Gaye) NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m111",membreNom:"Ousmane (Codou) NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m111",membreNom:"Ousmane (Codou) NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m112",membreNom:"Pape (Mamelle) NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m112",membreNom:"Pape (Mamelle) NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m113",membreNom:"Pape (Mandiaye) NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m114",membreNom:"Pape (Talla) NDIAYE",mois:"2026-05",paye:true,montant:4000},
+  {membreId:"m115",membreNom:"Pape (Ya Khady) NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m115",membreNom:"Pape (Ya Khady) NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m115",membreNom:"Pape (Ya Khady) NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m115",membreNom:"Pape (Ya Khady) NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m117",membreNom:"Pape LO NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m117",membreNom:"Pape LO NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m117",membreNom:"Pape LO NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m118",membreNom:"Pape Ousmane (Fatou Leye) NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m118",membreNom:"Pape Ousmane (Fatou Leye) NDIAYE",mois:"2026-05",paye:true,montant:12000},
+  {membreId:"m119",membreNom:"Serigne Abdou NDIAYE",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m119",membreNom:"Serigne Abdou NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m119",membreNom:"Serigne Abdou NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m119",membreNom:"Serigne Abdou NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m120",membreNom:"Sylla NDIAYE",mois:"2026-02",paye:true,montant:4000},
+  {membreId:"m120",membreNom:"Sylla NDIAYE",mois:"2026-03",paye:true,montant:4000},
+  {membreId:"m120",membreNom:"Sylla NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m120",membreNom:"Sylla NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m121",membreNom:"Talla (Moussa) NDIAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m121",membreNom:"Talla (Moussa) NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m121",membreNom:"Talla (Moussa) NDIAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m121",membreNom:"Talla (Moussa) NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m122",membreNom:"Talla (Binetou Sarr) NDIAYE",mois:"2026-03",paye:true,montant:4000},
+  {membreId:"m124",membreNom:"Talla (Lotteu) NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m125",membreNom:"Bada (Ya Maty) NDIAYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m126",membreNom:"Abdoulaye NDOYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m127",membreNom:"Baye Bada (Ngagne) NDOYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m128",membreNom:"Cheikh (Modou Fall) NDOYE",mois:"2026-03",paye:true,montant:2000},
+  {membreId:"m129",membreNom:"Doudou NDOYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m129",membreNom:"Doudou NDOYE",mois:"2026-03",paye:true,montant:4000},
+  {membreId:"m130",membreNom:"Khalifa NDOYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m130",membreNom:"Khalifa NDOYE",mois:"2026-03",paye:true,montant:4000},
+  {membreId:"m130",membreNom:"Khalifa NDOYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m131",membreNom:"Mbaye NDOYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m131",membreNom:"Mbaye NDOYE",mois:"2026-03",paye:true,montant:4000},
+  {membreId:"m132",membreNom:"Mbissine NDOYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m132",membreNom:"Mbissine NDOYE",mois:"2026-03",paye:true,montant:4000},
+  {membreId:"m135",membreNom:"Ngagne NDOYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m135",membreNom:"Ngagne NDOYE",mois:"2026-03",paye:true,montant:1000},
+  {membreId:"m135",membreNom:"Ngagne NDOYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m136",membreNom:"Ngagne Demba NDOYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m136",membreNom:"Ngagne Demba NDOYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m136",membreNom:"Ngagne Demba NDOYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m137",membreNom:"Cheikh Gueye NIDAYE",mois:"2026-02",paye:true,montant:2000},
+  {membreId:"m137",membreNom:"Cheikh Gueye NIDAYE",mois:"2026-03",paye:true,montant:4000},
+  {membreId:"m137",membreNom:"Cheikh Gueye NIDAYE",mois:"2026-05",paye:true,montant:2000},
+  {membreId:"m137",membreNom:"Cheikh Gueye NIDAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m138",membreNom:"Mbaye SECK",mois:"2026-03",paye:true,montant:1000},
+  {membreId:"m140",membreNom:"Cheikh DIOP",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m141",membreNom:"Mbacké NDIAYE",mois:"2026-06",paye:true,montant:5000},
+  {membreId:"m142",membreNom:"Bathie NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m143",membreNom:"El Hadji (Mariama) LO",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m144",membreNom:"Mbaye (Mandiaye) NDIAYE",mois:"2026-06",paye:true,montant:2000},
+  {membreId:"m145",membreNom:"Pape (Isseu) FALL",mois:"2026-06",paye:true,montant:2000}
+];
+
+const INIT_V=[
+  {date:'2024-12-15',lieu:'Chez Baye Cheikh Lô, Bene Baraque',montant:580000,det:'MOR BIGUE NDIAYE',mode:'Espèces',obs:''},
+  {date:'2025-01-13',lieu:'Chez Cheikh Lô yass, Djakhaye',montant:253500,det:'MOR BIGUE NDIAYE',mode:'Espèces',obs:''},
+  {date:'2025-01-17',lieu:'Cagnotte pour cercueil',montant:100000,det:'MOR BIGUE NDIAYE',mode:'Espèces',obs:'Cercueil 197 000'},
+  {date:'2025-02-09',lieu:'Parcelle chez Djadja Fall',montant:186500,det:'MOR BIGUE NDIAYE',mode:'Espèces',obs:''},
+  {date:'2025-04-01',lieu:'Loyène yirou / PENC MA',montant:176500,det:'MOR BIGUE NDIAYE',mode:'Espèces',obs:''},
+  {date:'2025-06-09',lieu:'Loyène talla baye – Yaye Amy Fall',montant:23000,det:'MOR LO',mode:'Espèces',obs:'Part (total 223 000)'},
+  {date:'2025-06-09',lieu:'Loyène talla baye – Yaye Amy Fall',montant:200000,det:'ADA LO',mode:'Espèces',obs:'Part (total 223 000)'},
+  {date:'2025-07-13',lieu:'Modou Lô, Baye Ada – Guédiawaye',montant:153500,det:'MOR BIGUE NDIAYE',mode:'Espèces',obs:''},
+  {date:'2025-08-10',lieu:'Ben Barak / Pape Demba Lô',montant:160000,det:'MOR BIGUE NDIAYE',mode:'Espèces',obs:''},
+  {date:'2025-08-17',lieu:'Yeumbeul chez Badiane Maguette Lô',montant:107000,det:'MOR LO',mode:'Espèces',obs:''},
+  {date:'2025-10-06',lieu:'Boune chez Khalifa Ndoye',montant:122000,det:'MOR LO',mode:'Espèces',obs:''},
+  {date:'2025-11-09',lieu:'Ben Barak chez Baye Cheikh Lô',montant:232000,det:'MOR BIGUE NDIAYE',mode:'Espèces',obs:''},
+  {date:'2025-11-10',lieu:'Rattrapage',montant:41000,det:'MOR LO',mode:'Wave',obs:''},
+  {date:'2025-12-14',lieu:'Ben Barak',montant:459000,det:'MOR BIGUE NDIAYE',mode:'Espèces',obs:'Part (total 624 000)'},
+  {date:'2025-12-14',lieu:'Ben Barak',montant:165000,det:'MOR LO',mode:'Espèces',obs:'Part (total 624 000)'},
+  {date:'2026-02-08',lieu:'Badiane Magatte Lô',montant:316000,det:'MOR BIGUE NDIAYE',mode:'Espèces',obs:''},
+  {date:'2026-02-08',lieu:'Rattrapage',montant:19000,det:'ADA LO',mode:'Espèces',obs:''},
+  {date:'2026-03-22',lieu:'Case de santé',montant:245000,det:'ADA LO',mode:'Espèces',obs:''},
+  {date:'2026-05-01',lieu:'BenBarak',montant:140500,det:'MOR BIGUE NDIAYE',mode:'Espèces',obs:''},
+  {date:'2026-06-21',lieu:'Modou Lô Bachir',montant:187000,det:'MOR BIGUE NDIAYE',mode:'Espèces',obs:''},
+];
+
+const INIT_D=[
+  {date:'',motif:'Transport lampes',montant:30000,det:'MOR BIGUE NDIAYE',justif:true},
+  {date:'',motif:'Montage table blanc + fenêtre de la morgue',montant:46000,det:'MOR LO',justif:true},
+  {date:'',motif:'Achat lampes solaires',montant:335230,det:'ADA LO',justif:true},
+  {date:'',motif:'Transport lampes solaires Ndandé–Loyène',montant:2000,det:'ADA LO',justif:true},
+  {date:'',motif:'Achat poteaux pour lampes solaires',montant:81000,det:'ADA LO',justif:true},
+  {date:'',motif:'Installation lampes – fournitures et main d\'œuvre',montant:121200,det:'MOR BIGUE NDIAYE',justif:true},
+];
+
+const DETS=[{code:'DPA',name:'MOR BIGUE NDIAYE',color:'#1a6b3c'},{code:'DZC',name:'MOR LO',color:'#c8960c'},{code:'DLY',name:'ADA LO',color:'#2471a3'}];
+const MOIS=['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'];
+const nameToCode={};
+DETS.forEach(function(d){nameToCode[d.name]=d.code;});
+function dCode(n){return nameToCode[n]||n||'—';}
+
+/* ── STATE ── */
+var db=null,isAdmin=false,isSuperAdmin=false,pendingTab=null,pinMode='admin';
+var versements=[],depenses=[],membres=[],cotisations=[],cfg={pin:'1234',superpin:'0000',montant:2000};
+var activeTab='dash';
+
+/* ── HELPERS ── */
+function fmt(n){return Math.round(n||0).toLocaleString('fr-FR')+'\u202fF';}
+function fd(s){if(!s)return'Date non renseignée';try{return new Date(s+'T00:00:00').toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'});}catch(e){return s;}}
+function uid(){return 'x'+Date.now()+Math.random().toString(36).slice(2,6);}
+function tv(){return versements.reduce(function(s,v){return s+v.montant;},0);}
+function td(){return depenses.reduce(function(s,d){return s+d.montant;},0);}
+function solde(){return tv()-td();}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2800);}
+function showErr(m){var e=document.getElementById('emsg');e.textContent=m;e.style.display='block';}
+
+/* ── FIREBASE ── */
+function connectFB(){
+  var raw=document.getElementById('cfg-paste').value.trim();
+  document.getElementById('emsg').style.display='none';
+  var c;
+  try{c=JSON.parse(raw.replace(/^[^{]*/,'').replace(/[^}]*$/,''));}
+  catch(e){showErr('JSON invalide. Collez l\'objet complet entre { et }.');return;}
+  if(!c.apiKey||!c.projectId){showErr('Configuration incomplète.');return;}
+  localStorage.setItem('adl8_cfg',JSON.stringify(c));
+  launchApp(c);
+}
+function launchApp(c){
+  document.getElementById('setup').style.display='none';
+  document.getElementById('loading').style.display='flex';
+  try{
+    if(!firebase.apps.length)firebase.initializeApp(c);
+    db=firebase.firestore();
+    setupListeners();
+  }catch(e){
+    document.getElementById('loading').style.display='none';
+    document.getElementById('setup').style.display='flex';
+    showErr('Erreur Firebase: '+e.message);
+  }
+}
+var _vL=false,_dL=false,_mL=false,_cotL=false,_cfgL=false;
+function chk(){if(_vL&&_dL&&_mL&&_cotL&&_cfgL)onReady();}
+function setupListeners(){
+  db.collection('versements').orderBy('date').onSnapshot(function(s){
+    versements=s.docs.map(function(d){return Object.assign({id:d.id},d.data());});
+    if(!_vL){_vL=true;if(!versements.length)seedAll().then(chk);else chk();}else render();
+  },function(){setSyncStatus(false);});
+  db.collection('depenses').orderBy('createdAt').onSnapshot(function(s){
+    depenses=s.docs.map(function(d){return Object.assign({id:d.id},d.data());});
+    if(!_dL){_dL=true;chk();}else render();
+  },function(){setSyncStatus(false);});
+  db.collection('membres').orderBy('nom').onSnapshot(function(s){
+    membres=s.docs.map(function(d){return Object.assign({id:d.id},d.data());});
+    if(!_mL){_mL=true;if(!membres.length)seedMembres().then(function(){seedCotisations();chk();});else chk();}else render();
+  },function(){setSyncStatus(false);});
+  db.collection('cotisations').onSnapshot(function(s){
+    cotisations=s.docs.map(function(d){return Object.assign({id:d.id},d.data());});
+    if(!_cotL){_cotL=true;chk();}else render();
+  },function(){setSyncStatus(false);});
+  db.collection('config').doc('app').onSnapshot(function(s){
+    if(s.exists)cfg=Object.assign(cfg,s.data());
+    if(!_cfgL){_cfgL=true;chk();}
+  },function(){setSyncStatus(false);});
+}
+async function seedAll(){
+  var bv=db.batch();
+  INIT_V.forEach(function(v){bv.set(db.collection('versements').doc(),Object.assign({},v,{createdAt:firebase.firestore.FieldValue.serverTimestamp()}));});
+  await bv.commit();
+  var bd=db.batch();
+  INIT_D.forEach(function(d){bd.set(db.collection('depenses').doc(),Object.assign({},d,{createdAt:firebase.firestore.FieldValue.serverTimestamp()}));});
+  await bd.commit();
+  await db.collection('config').doc('app').set({pin:'1234',superpin:'0000',montant:2000});
+}
+async function seedMembres(){
+  var bs=400;
+  for(var i=0;i<SEED_MEMBRES.length;i+=bs){
+    var b=db.batch();
+    SEED_MEMBRES.slice(i,i+bs).forEach(function(m){var id=m.id;var data=Object.assign({},m);delete data.id;b.set(db.collection('membres').doc(id),Object.assign(data,{createdAt:firebase.firestore.FieldValue.serverTimestamp()}));});
+    await b.commit();
+  }
+}
+async function seedCotisations(){
+  var bs=400;
+  for(var i=0;i<SEED_COTISATIONS.length;i+=bs){
+    var b=db.batch();
+    SEED_COTISATIONS.slice(i,i+bs).forEach(function(c){b.set(db.collection('cotisations').doc(),Object.assign({},c,{datePaiement:'2026-01-01'}));});
+    await b.commit();
+  }
+}
+async function forceSeed(){
+  if(!confirm('Charger les 145 membres et leurs cotisations 2026 ?'))return;
+  document.getElementById('loading').style.display='flex';
+  try{
+    await seedMembres();
+    await new Promise(function(r){setTimeout(r,1500);});
+    await seedCotisations();
+    document.getElementById('loading').style.display='none';
+    toast('✓ 145 membres + cotisations chargés !');
+  }catch(e){
+    document.getElementById('loading').style.display='none';
+    alert('Erreur: '+e.message);
+  }
+}
+function onReady(){
+  document.getElementById('loading').style.display='none';
+  document.getElementById('app').style.display='block';
+  document.getElementById('sync').style.display='flex';
+  setSyncStatus(true);render();
+}
+function setSyncStatus(ok){
+  var b=document.getElementById('sync');
+  b.className=ok?'s-ok':'s-err';
+  b.innerHTML='<div class="sdot" style="background:'+(ok?'var(--gm)':'var(--r)')+'"></div><span>'+(ok?'En ligne':'Hors ligne')+'</span>';
+  b.style.display='flex';
+}
+
+/* ── ADMIN / SUPRA ADMIN ── */
+function updateUI(){
+  document.getElementById('ico-admin').className=isAdmin?'ti ti-lock-open':'ti ti-lock';
+  document.getElementById('lbl-admin').textContent=isAdmin?'Déconnexion':'Admin';
+  document.getElementById('btn-sadmin').style.display=isAdmin&&!isSuperAdmin?'flex':'none';
+  if(isSuperAdmin){
+    document.getElementById('ico-sadmin').className='ti ti-shield-check';
+    document.getElementById('lbl-sadmin').textContent='S.Admin ✓';
+  } else {
+    document.getElementById('ico-sadmin').className='ti ti-shield-lock';
+    document.getElementById('lbl-sadmin').textContent='S.Admin';
+  }
+}
+function clickAdmin(){
+  if(isAdmin){isAdmin=false;isSuperAdmin=false;updateUI();render();toast('Session admin terminée');}
+  else{pinMode='admin';openPin();}
+}
+function clickSAdmin(){
+  if(isSuperAdmin){isSuperAdmin=false;updateUI();render();toast('Mode supra admin terminé');}
+  else{pinMode='sadmin';openPin();}
+}
+function gotoAdmin(tab){if(isAdmin)setTab(tab);else{pendingTab=tab;pinMode='admin';openPin();}}
+function openPin(){
+  var isSA=pinMode==='sadmin';
+  document.getElementById('pin-title').textContent=isSA?'Supra Administrateur':'Espace administrateurs';
+  document.getElementById('pin-sub').innerHTML=isSA?'Accès exclusif au propriétaire.<br>Code PIN supra admin.':'Réservé aux membres du bureau.<br>Saisissez le code PIN.';
+  document.getElementById('pin-ico').className=isSA?'ti ti-shield-lock':'ti ti-lock';
+  document.getElementById('pin-input').value='';
+  document.getElementById('pin-err').style.display='none';
+  document.getElementById('pin-btn').onclick=checkPin;
+  document.getElementById('pin-modal').classList.add('open');
+  setTimeout(function(){document.getElementById('pin-input').focus();},150);
+}
+function checkPin(){
+  var v=document.getElementById('pin-input').value;
+  var expected=pinMode==='sadmin'?cfg.superpin:cfg.pin;
+  if(v===expected){
+    document.getElementById('pin-modal').classList.remove('open');
+    if(pinMode==='sadmin'){isSuperAdmin=true;}
+    else{isAdmin=true;}
+    updateUI();
+    if(pendingTab){setTab(pendingTab);pendingTab=null;}
+    toast('✓ '+(pinMode==='sadmin'?'Mode supra admin activé':'Accès admin activé'));
+    render();
+  }else{
+    document.getElementById('pin-err').style.display='block';
+    document.getElementById('pin-input').value='';
+  }
+}
+function closePinModal(){document.getElementById('pin-modal').classList.remove('open');pendingTab=null;}
+document.getElementById('pin-input').addEventListener('keydown',function(e){if(e.key==='Enter')checkPin();});
+
+/* ── TABS ── */
+function setTab(t){
+  activeTab=t;
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('active',b.dataset.tab===t);});
+  document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id==='page-'+t);});
+  render();
+}
+
+/* ── RENDER ── */
+function render(){
+  if(activeTab==='dash')renderDash();
+  else if(activeTab==='macot')renderMaCot();
+  else if(activeTab==='vers')renderVers();
+  else if(activeTab==='dep')renderDep();
+  else if(activeTab==='regie')renderRegie();
+  else if(activeTab==='membres')renderMembres();
+  else if(activeTab==='cotadm')renderCotAdm();
+}
+function detStats(){
+  return DETS.map(function(d){
+    var recu=versements.filter(function(v){return v.det===d.name;}).reduce(function(s,v){return s+v.montant;},0);
+    var dep=depenses.filter(function(x){return x.det===d.name;}).reduce(function(s,x){return s+x.montant;},0);
+    return Object.assign({},d,{recu:recu,dep:dep,sol:recu-dep});
+  });
+}
+function monthly(){
+  var m={};
+  versements.forEach(function(v){var k=v.date?v.date.slice(0,7):'';if(k)m[k]=(m[k]||0)+v.montant;});
+  return Object.entries(m).sort(function(a,b){return a[0].localeCompare(b[0]);}).slice(-10);
+}
+
+/* DASHBOARD */
+function renderDash(){
+  var T=tv(),D=td(),S=solde(),det=detStats(),tot=det.reduce(function(s,d){return s+d.recu;},0)||1;
+  var mon=monthly(),maxM=Math.max.apply(null,mon.map(function(m){return m[1];}).concat([1]));
+  var h='<div class="sumb">'+
+    '<div class="sbl">Solde de la caisse</div>'+
+    '<div class="sbv">'+fmt(S)+'</div>'+
+    '<div class="sbs">'+(S>=0?'✓ Excédent':'⚠ Déficit')+' — synchronisé en temps réel</div>'+
+    '<div class="sbrow">'+
+      '<div class="sbi"><div class="sbil">Collecté</div><div class="sbiv">'+fmt(T)+'</div></div>'+
+      '<div class="sbi"><div class="sbil">Dépensé</div><div class="sbiv">'+fmt(D)+'</div></div>'+
+      '<div class="sbi"><div class="sbil">Membres</div><div class="sbiv">'+membres.length+'</div></div>'+
+      '<div class="sbi"><div class="sbil">Réunions</div><div class="sbiv">'+versements.length+'</div></div>'+
+    '</div></div>';
+  h+='<div class="card"><div class="ctitle">Répartition par régie</div>'+
+    '<div class="stk">'+det.map(function(d){return'<div style="flex:'+(d.recu/tot).toFixed(3)+';background:'+d.color+';height:100%;transition:flex .5s"></div>';}).join('')+'</div>'+
+    '<div class="stkleg">'+det.map(function(d){return'<div class="sli"><div class="sldot" style="background:'+d.color+'"></div><strong>'+d.code+'</strong> — '+fmt(d.recu)+'</div>';}).join('')+'</div></div>';
+  h+='<div class="card"><div class="ctitle">Collecte par réunion (10 dernières)</div>'+
+    mon.map(function(e){var p=Math.round((e[1]/maxM)*100);return'<div class="br"><div class="bl">'+e[0].slice(5,7)+'/'+e[0].slice(0,4)+'</div><div class="bt"><div class="bf" style="width:'+p+'%;background:var(--g)"></div></div><div class="bv">'+Math.round(e[1]/1000)+'k</div></div>';}).join('')+'</div>';
+  var last=[...versements].sort(function(a,b){return (b.date||'').localeCompare(a.date||'');}).slice(0,4);
+  h+='<div class="card"><div class="ctitle">Derniers versements</div>'+
+    last.map(function(v){return'<div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--b)">'+
+      '<div style="width:30px;height:30px;border-radius:7px;background:var(--gl);color:var(--g);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i class="ti ti-arrow-down-circle"></i></div>'+
+      '<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+v.lieu+'</div>'+
+      '<div style="font-size:10px;color:var(--t3);margin-top:1px">'+fd(v.date)+' · <strong>'+dCode(v.det)+'</strong></div></div>'+
+      '<div style="font-size:13px;font-weight:700;color:var(--gm)">'+fmt(v.montant)+'</div></div>';}).join('')+'</div>';
+  document.getElementById('page-dash').innerHTML=h;
+}
+
+/* MA COTISATION */
+function renderMaCot(){
+  var yr=new Date().getFullYear();
+  var yopts='';
+  for(var y=2024;y<=yr+1;y++)yopts+='<option value="'+y+'"'+(y===yr?' selected':'')+'>'+y+'</option>';
+  document.getElementById('page-macot').innerHTML=
+    '<div class="cot-hero"><h2><i class="ti ti-user-check" style="color:var(--g);vertical-align:-2px;margin-right:5px"></i>Ma cotisation</h2>'+
+    '<p>Saisissez votre nom et sélectionnez l\'année pour voir votre historique.</p>'+
+    '<div class="cot-wrap">'+
+      '<input class="fin" type="text" id="cot-inp" placeholder="Ex: Ibrahima NDIAYE" style="flex:2;min-width:140px">'+
+      '<select class="fin" id="cot-yr" style="flex:1;min-width:85px">'+yopts+'</select>'+
+      '<button class="btn btn-g" onclick="searchCot()"><i class="ti ti-search"></i></button>'+
+    '</div></div><div id="cot-res"></div>';
+  document.getElementById('cot-inp').addEventListener('keydown',function(e){if(e.key==='Enter')searchCot();});
+}
+function searchCot(){
+  var q=document.getElementById('cot-inp').value.trim().toLowerCase();
+  var yr=parseInt(document.getElementById('cot-yr').value);
+  if(!q){alert('Saisissez un nom.');return;}
+  var found=membres.filter(function(m){return m.nom.toLowerCase().includes(q);});
+  if(!found.length){
+    document.getElementById('cot-res').innerHTML='<div class="card" style="text-align:center;padding:22px"><div style="font-size:26px;margin-bottom:8px">🔍</div><div style="font-weight:600;margin-bottom:3px">Membre non trouvé</div><div style="font-size:12px;color:var(--t2)">Vérifiez l\'orthographe ou contactez un responsable.</div></div>';
+    return;
+  }
+  document.getElementById('cot-res').innerHTML=found.map(function(m){return buildCotCard(m,yr);}).join('');
+}
+function buildCotCard(m,yr){
+  var now=new Date(),nowKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  var adh=m.adhesion||'2024-01',adhKey=adh.slice(0,7);
+  var cells='',paid=0,unpaid=0,totalPaye=0;
+  for(var mo=0;mo<12;mo++){
+    var key=yr+'-'+String(mo+1).padStart(2,'0');
+    var cot=cotisations.find(function(c){return c.membreId===m.id&&c.mois===key;});
+    var isFut=key>nowKey,isBefore=key<adhKey;
+    if(isBefore){
+      cells+='<div class="cc future"><div class="cc-mo">'+MOIS[mo]+' '+String(yr).slice(2)+'</div><div class="cc-amt" style="font-size:9px">N/A</div></div>';
+    } else if(cot&&cot.paye){
+      paid++;totalPaye+=(cot.montant||0);
+      cells+='<div class="cc paid"><div class="cc-mo">'+MOIS[mo]+' '+String(yr).slice(2)+'</div><div class="cc-amt">'+fmt(cot.montant||0)+'</div></div>';
+    } else if(isFut){
+      cells+='<div class="cc future"><div class="cc-mo">'+MOIS[mo]+' '+String(yr).slice(2)+'</div><div class="cc-amt" style="font-size:9px">À venir</div></div>';
+    } else {
+      unpaid++;
+      cells+='<div class="cc unpaid"><div class="cc-mo">'+MOIS[mo]+' '+String(yr).slice(2)+'</div><div class="cc-amt">Impayé</div></div>';
+    }
+  }
+  return '<div class="card">'+
+    '<div style="font-size:15px;font-weight:700;margin-bottom:3px"><i class="ti ti-user" style="color:var(--g);margin-right:5px"></i>'+m.nom+'</div>'+
+    '<div style="font-size:11px;color:var(--t2);margin-bottom:11px">'+(m.lieu?'📍 '+m.lieu+' · ':'')+( m.tel?'📞 '+m.tel+' · ':'')+' Membre depuis '+adh.slice(5,7)+'/'+adh.slice(0,4)+' · <strong>Année '+yr+'</strong></div>'+
+    '<div class="cot-grid">'+cells+'</div>'+
+    '<div class="cot-stats">'+
+      '<div class="cs"><div class="csv" style="color:var(--gm)">'+paid+'</div><div class="csl">Mois payés</div></div>'+
+      '<div class="cs"><div class="csv" style="color:var(--r)">'+unpaid+'</div><div class="csl">Impayés</div></div>'+
+      '<div class="cs"><div class="csv" style="color:var(--gm)">'+fmt(totalPaye)+'</div><div class="csl">Total versé</div></div>'+
+    '</div></div>';
+}
+
+/* VERSEMENTS */
+function renderVers(){
+  var sorted=[...versements].sort(function(a,b){return (b.date||'').localeCompare(a.date||'');});
+  var h='<div class="shd"><div class="slbl">'+versements.length+' versements</div>';
+  if(isAdmin)h+='<button class="btn btn-g" onclick="openMV()"><i class="ti ti-plus"></i> Ajouter</button>';
+  h+='</div><div class="trow"><div class="tl">Total collecté</div><div class="tv" style="color:var(--gm)">'+fmt(tv())+'</div></div>';
+  sorted.forEach(function(v){
+    h+='<div class="li"><div class="lic in"><i class="ti ti-arrow-down-circle"></i></div>'+
+       '<div class="lib"><div class="lin">'+v.lieu+'</div>'+
+       '<div class="lim">'+fd(v.date)+' · <strong>'+dCode(v.det)+'</strong> · '+(v.mode||'Espèces')+'</div>'+
+       (v.obs?'<div style="font-size:10px;color:var(--t2);font-style:italic">'+v.obs+'</div>':'')+'</div>'+
+       '<div style="text-align:right;flex-shrink:0"><div class="la in">'+fmt(v.montant)+'</div>'+
+       (isAdmin?'<button class="delbtn" onclick="delV(\''+v.id+'\')">suppr.</button>':'')+'</div></div>';
+  });
+  if(!sorted.length)h+='<div class="empty"><div class="empi">📥</div><div class="empt">Aucun versement</div></div>';
+  document.getElementById('page-vers').innerHTML=h;
+}
+
+/* DÉPENSES */
+function renderDep(){
+  var sorted=[...depenses].sort(function(a,b){return (b.createdAt&&a.createdAt)?0:0;});
+  var h='';
+  if(isSuperAdmin)h+='<div class="adm-badge adm-s"><i class="ti ti-shield-check"></i> Mode supra administrateur — modification et suppression activées</div>';
+  h+='<div class="shd"><div class="slbl">'+depenses.length+' dépenses</div>';
+  if(isAdmin)h+='<button class="btn btn-r" onclick="openMD()"><i class="ti ti-plus"></i> Ajouter</button>';
+  h+='</div><div class="trow" style="background:var(--rl);border-color:var(--rl)"><div class="tl">Total dépensé</div><div class="tv" style="color:var(--r)">'+fmt(td())+'</div></div>';
+  depenses.forEach(function(d){
+    h+='<div class="li"><div class="lic out"><i class="ti ti-arrow-up-circle"></i></div>'+
+       '<div class="lib"><div class="lin">'+d.motif+'</div>'+
+       '<div class="lim">'+fd(d.date)+' · <strong>'+dCode(d.det)+'</strong></div>'+
+       (d.justif?'<span class="badge bg-g">Justificatif ✓</span>':'')+'</div>'+
+       '<div style="text-align:right;flex-shrink:0"><div class="la out">-'+fmt(d.montant)+'</div>';
+    if(isSuperAdmin){
+      h+='<button class="editbtn" onclick="openEditDep(\''+d.id+'\')">modifier</button>';
+      h+='<button class="delbtn" onclick="delD(\''+d.id+'\')">supprimer</button>';
+    }
+    h+='</div></div>';
+  });
+  if(!depenses.length)h+='<div class="empty"><div class="empi">✅</div><div class="empt">Aucune dépense enregistrée</div></div>';
+  document.getElementById('page-dep').innerHTML=h;
+}
+
+/* RÉGIE */
+function renderRegie(){
+  var det=detStats(),T=tv();
+  var h='';
+  det.forEach(function(d){
+    h+='<div class="dc"><div class="dav" style="background:'+d.color+'">'+d.code+'</div>'+
+       '<div style="flex:1;min-width:0"><div class="dn" style="color:'+d.color+'">'+d.code+'</div>'+
+       '<div class="ds">Reçu : '+fmt(d.recu)+' · Dépensé : '+fmt(d.dep)+'</div>'+
+       '<div class="dpb"><div class="dpf" style="width:'+(T?((d.recu/T)*100).toFixed(1):0)+'%;background:'+d.color+'"></div></div>'+
+       '<div class="dpl">'+(T?((d.recu/T)*100).toFixed(0):0)+'% du total collecté</div></div>'+
+       '<div class="dsol"><div class="dsolv" style="color:'+(d.sol>=0?'var(--gm)':'var(--r)')+'">'+fmt(d.sol)+'</div><div class="dsoll">solde en régie</div></div></div>';
+  });
+  h+='<div class="card"><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--b)"><span style="font-size:13px;color:var(--t2)">Total collecté</span><span style="font-size:14px;font-weight:700;color:var(--gm)">'+fmt(T)+'</span></div>'+
+     '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--b)"><span style="font-size:13px;color:var(--t2)">Total dépensé</span><span style="font-size:14px;font-weight:700;color:var(--r)">-'+fmt(td())+'</span></div>'+
+     '<div style="display:flex;justify-content:space-between;padding:10px 0 2px"><span style="font-size:14px;font-weight:700">Solde net</span><span style="font-size:20px;font-weight:800;color:'+(solde()>=0?'var(--gm)':'var(--r)')+'">'+fmt(solde())+'</span></div></div>';
+  document.getElementById('page-regie').innerHTML=h;
+}
+
+/* MEMBRES */
+function renderMembres(){
+  if(!isAdmin){setTab('dash');return;}
+  var h='<div class="adm-badge adm-g"><i class="ti ti-lock-open"></i> Espace administrateurs</div>'+
+    '<div class="shd"><div class="slbl">'+membres.length+' membres</div>'+
+    '<div style="display:flex;gap:6px">'+
+      '<button class="btn btn-out" onclick="openMCFG()"><i class="ti ti-settings"></i></button>'+
+      '<button class="btn btn-out" onclick="openMI()"><i class="ti ti-file-upload"></i> Import</button>'+
+      '<button class="btn btn-ind" onclick="openMM()"><i class="ti ti-user-plus"></i> Ajouter</button>'+
+    '</div></div>';
+  h+='<div class="card" style="padding:0;overflow:hidden"><table class="mtbl">'+
+     '<thead><tr><th>#</th><th>Nom</th><th>Lieu</th><th>Téléphone</th><th>Adhésion</th><th></th></tr></thead><tbody>';
+  membres.forEach(function(m,i){
+    h+='<tr><td style="color:var(--t3)">'+(i+1)+'</td>'+
+       '<td style="font-weight:600">'+m.nom+'</td>'+
+       '<td style="color:var(--t2);font-size:11px">'+(m.lieu||'—')+'</td>'+
+       '<td style="color:var(--t2)">'+(m.tel||'—')+'</td>'+
+       '<td><button class="delbtn" onclick="delM(\''+m.id+'\')">suppr.</button></td></tr>';
+  });
+  h+='</tbody></table>';
+  if(!membres.length)h+='<div class="empty"><div class="empi">👥</div><div class="empt">Aucun membre</div>'+
+    '<p style="font-size:12px;color:var(--t2);margin:8px 0 14px">Cliquez pour charger les 145 membres et leurs cotisations 2026.</p>'+
+    '<button class="btn btn-ind" onclick="forceSeed()" style="margin:0 auto"><i class="ti ti-database-import"></i> Charger les 145 membres</button></div>';
+  h+='</div><p style="font-size:11px;color:var(--t3);text-align:center;margin-top:9px">Cotisation mensuelle : <strong>'+fmt(cfg.montant||2000)+'</strong></p>';
+  document.getElementById('page-membres').innerHTML=h;
+}
+
+/* COTISATIONS ADMIN */
+function renderCotAdm(){
+  if(!isAdmin){setTab('dash');return;}
+  if(!membres.length){
+    document.getElementById('page-cotadm').innerHTML='<div class="adm-badge adm-g"><i class="ti ti-lock-open"></i> Espace administrateurs</div><div class="card" style="text-align:center;padding:26px"><div style="font-size:26px;margin-bottom:8px">👥</div><div style="font-weight:600">Ajoutez d\'abord des membres dans l\'onglet Membres.</div></div>';
+    return;
+  }
+  var now=new Date(),nowKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  var months=[];
+  for(var i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));}
+  var paidCounts=months.map(function(mo){return cotisations.filter(function(c){return c.mois===mo&&c.paye;}).length;});
+
+  var thead='<tr><th>Membre</th>';
+  months.forEach(function(m,i){thead+='<th>'+MOIS[parseInt(m.slice(5,7))-1]+' '+m.slice(2,4)+'<br><span style="font-weight:400;font-size:9px">'+paidCounts[i]+'/'+membres.length+'</span></th>';});
+  thead+='<th style="color:var(--g)">Total</th></tr>';
+
+  var tbody='';
+  membres.forEach(function(mbr){
+    var total=cotisations.filter(function(c){return c.membreId===mbr.id&&c.paye;}).reduce(function(s,c){return s+(c.montant||0);},0);
+    var row='<tr><td>'+mbr.nom+'</td>';
+    months.forEach(function(mo){
+      var cot=cotisations.find(function(c){return c.membreId===mbr.id&&c.mois===mo;});
+      if(cot&&cot.paye){
+        row+='<td class="p" data-mid="'+mbr.id+'" data-mo="'+mo+'" data-paye="1" style="font-size:10px">'+Math.round(cot.montant||0).toLocaleString('fr-FR')+'</td>';
+      } else if(mo<=nowKey){
+        row+='<td class="np" data-mid="'+mbr.id+'" data-mnom="'+mbr.nom+'" data-mo="'+mo+'">✗</td>';
+      } else {
+        row+='<td class="f">—</td>';
+      }
+    });
+    row+='<td style="font-weight:700;color:var(--g);background:var(--gll)">'+Math.round(total).toLocaleString('fr-FR')+'</td></tr>';
+    tbody+=row;
+  });
+
+  var nowLabel=MOIS[now.getMonth()]+' '+now.getFullYear();
+  document.getElementById('page-cotadm').innerHTML=
+    '<div class="adm-badge adm-g"><i class="ti ti-lock-open"></i> Espace administrateurs</div>'+
+    '<div class="shd">'+
+      '<div class="slbl">Suivi — 6 derniers mois</div>'+
+      '<button class="btn btn-g" onclick="openSaisieMois()"><i class="ti ti-calendar-plus"></i> Saisir '+nowLabel+'</button>'+
+    '</div>'+
+    '<div class="cadm"><table><thead>'+thead+'</thead><tbody>'+tbody+'</tbody></table></div>'+
+    '<p style="font-size:11px;color:var(--t3);margin-top:9px;text-align:center">Cliquez sur une cellule pour basculer payé/impayé</p>';
+
+  var table=document.querySelector('#page-cotadm .cadm table');
+  if(table)table.addEventListener('click',function(e){
+    var td=e.target.closest('td[data-mid]');
+    if(!td)return;
+    var mid=td.dataset.mid,mo=td.dataset.mo,paye=td.dataset.paye==='1',mnom=td.dataset.mnom||(membres.find(function(m){return m.id===mid;})||{}).nom||mid;
+    toggleCot(mid,mnom,mo,paye);
+  });
+}
+function openSaisieMois(){
+  var now=new Date();
+  // Fill month selector
+  var sel=document.getElementById('sm-mois');
+  sel.innerHTML='';
+  for(var i=-2;i<=1;i++){
+    var d=new Date(now.getFullYear(),now.getMonth()+i,1);
+    var val=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    var lbl=MOIS[d.getMonth()]+' '+d.getFullYear();
+    var opt=document.createElement('option');opt.value=val;opt.textContent=lbl;if(i===0)opt.selected=true;
+    sel.appendChild(opt);
+  }
+  document.getElementById('sm-def').value=cfg.montant||2000;
+  // Build member list
+  var list=document.getElementById('sm-list');
+  list.innerHTML='';
+  membres.forEach(function(m){
+    var row=document.createElement('div');
+    row.className='saisie-row';row.id='sr-'+m.id;
+    var info=document.createElement('div');info.style.cssText='flex:1;min-width:0';
+    var nm=document.createElement('div');nm.style.cssText='font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';nm.textContent=m.nom;
+    var li=document.createElement('div');li.style.cssText='font-size:10px;color:var(--t2)';li.textContent=m.lieu||'';
+    info.appendChild(nm);info.appendChild(li);
+    var inp=document.createElement('input');inp.type='number';inp.className='fin saisie-amt';
+    inp.placeholder=String(cfg.montant||2000);inp.min='0';
+    inp.style.cssText='width:90px;padding:6px 8px;font-size:13px';inp.dataset.marked='0';
+    var tog=document.createElement('button');tog.className='saisie-tog btn btn-out';
+    tog.style.cssText='padding:6px 10px;font-size:11px;white-space:nowrap';tog.textContent='Payé ?';
+    (function(mid){tog.addEventListener('click',function(){toggleSaisieRow(mid);});})(m.id);
+    row.appendChild(info);row.appendChild(inp);row.appendChild(tog);
+    list.appendChild(row);
+  });
+  document.getElementById('msaisie').classList.add('open');
+  refreshSaisie();
+}
+
+
+async function toggleCot(mid,mnom,mo,estPaye){
+  var ex=cotisations.find(function(c){return c.membreId===mid&&c.mois===mo;});
+  if(estPaye){
+    if(ex)await db.collection('cotisations').doc(ex.id).update({paye:false});
+    toast('Marqué impayé — '+mnom);
+  } else {
+    var ms=prompt('Montant payé par '+mnom+' pour '+mo+' (FCFA) :',cfg.montant||2000);
+    if(!ms)return;
+    var mt=parseFloat(ms)||0;if(!mt){alert('Montant invalide.');return;}
+    if(ex)await db.collection('cotisations').doc(ex.id).update({paye:true,montant:mt,datePaiement:new Date().toISOString().split('T')[0]});
+    else await db.collection('cotisations').add({membreId:mid,membreNom:mnom,mois:mo,paye:true,montant:mt,datePaiement:new Date().toISOString().split('T')[0]});
+    toast('✓ '+mnom+' — '+mt.toLocaleString('fr-FR')+' F');
+  }
+}
+
+/* ── MODALS ── */
+function openMV(){
+  document.getElementById('vd').value=new Date().toISOString().split('T')[0];
+  ['vl','vm','vob'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('vdet').innerHTML='<option value="">— Régie —</option>'+DETS.map(function(d){return'<option value="'+d.name+'">'+d.code+'</option>';}).join('');
+  document.getElementById('mv').classList.add('open');
+}
+function openMD(){
+  document.getElementById('dd').value='';
+  ['dm','dmt'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('ddet').innerHTML='<option value="">— Régie —</option>'+DETS.map(function(d){return'<option value="'+d.name+'">'+d.code+'</option>';}).join('');
+  document.getElementById('md').classList.add('open');
+}
+function openEditDep(id){
+  var d=depenses.find(function(x){return x.id===id;});if(!d)return;
+  document.getElementById('ed-id').value=id;
+  document.getElementById('ed-date').value=d.date||'';
+  document.getElementById('ed-motif').value=d.motif||'';
+  document.getElementById('ed-montant').value=d.montant||'';
+  document.getElementById('ed-det').innerHTML='<option value="">— Régie —</option>'+DETS.map(function(x){return'<option value="'+x.name+'"'+(d.det===x.name?' selected':'')+'>'+x.code+'</option>';}).join('');
+  document.getElementById('ed-justif').value=d.justif?'oui':'non';
+  document.getElementById('med').classList.add('open');
+}
+function openMM(){
+  ['mnom','mlieu','mtel'].forEach(function(id){document.getElementById(id).value='';});
+  var n=new Date();document.getElementById('madh').value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');
+  document.getElementById('mm').classList.add('open');
+}
+function openMI(){
+  document.getElementById('i-list').value='';document.getElementById('i-preview').textContent='';
+  var n=new Date();document.getElementById('i-adh').value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');
+  document.getElementById('mimport').classList.add('open');
+  document.getElementById('i-list').oninput=function(){var l=this.value.split('\n').filter(function(x){return x.trim();}).length;document.getElementById('i-preview').textContent=l?l+' membre(s) détecté(s)':'';};
+}
+function openMCFG(){
+  document.getElementById('cfg-amt').value=cfg.montant||2000;
+  document.getElementById('cfg-pin').value='';document.getElementById('cfg-superpin').value='';
+  document.getElementById('mcfg').classList.add('open');
+}
+
+/* ── SUBMIT ── */
+async function subV(){
+  var date=document.getElementById('vd').value,lieu=document.getElementById('vl').value.trim(),montant=parseFloat(document.getElementById('vm').value),det=document.getElementById('vdet').value,mode=document.getElementById('vmod').value,obs=document.getElementById('vob').value.trim();
+  if(!date||!lieu||!montant){alert('Date, lieu et montant obligatoires.');return;}
+  await db.collection('versements').add({date:date,lieu:lieu,montant:montant,det:det,mode:mode,obs:obs,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  document.getElementById('mv').classList.remove('open');toast('✓ Versement enregistré — '+fmt(montant));
+}
+async function subD(){
+  var date=document.getElementById('dd').value,motif=document.getElementById('dm').value.trim(),montant=parseFloat(document.getElementById('dmt').value),det=document.getElementById('ddet').value,justif=document.getElementById('djus').value==='oui';
+  if(!motif||!montant){alert('Motif et montant obligatoires.');return;}
+  await db.collection('depenses').add({date:date,motif:motif,montant:montant,det:det,justif:justif,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  document.getElementById('md').classList.remove('open');toast('✓ Dépense enregistrée — '+fmt(montant));
+}
+async function subEditDep(){
+  if(!isSuperAdmin){toast('Accès refusé.');return;}
+  var id=document.getElementById('ed-id').value,date=document.getElementById('ed-date').value,motif=document.getElementById('ed-motif').value.trim(),montant=parseFloat(document.getElementById('ed-montant').value),det=document.getElementById('ed-det').value,justif=document.getElementById('ed-justif').value==='oui';
+  if(!motif||!montant){alert('Motif et montant obligatoires.');return;}
+  await db.collection('depenses').doc(id).update({date:date,motif:motif,montant:montant,det:det,justif:justif});
+  document.getElementById('med').classList.remove('open');toast('✓ Dépense modifiée');
+}
+async function subM(){
+  var nom=document.getElementById('mnom').value.trim(),lieu=document.getElementById('mlieu').value.trim(),tel=document.getElementById('mtel').value.trim(),adhesion=document.getElementById('madh').value;
+  if(!nom){alert('Le nom est obligatoire.');return;}
+  await db.collection('membres').add({nom:nom,lieu:lieu,tel:tel,adhesion:adhesion,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  document.getElementById('mm').classList.remove('open');toast('✓ Membre ajouté — '+nom);
+}
+async function importMembres(){
+  var lines=document.getElementById('i-list').value.split('\n').map(function(l){return l.trim();}).filter(function(l){return l;});
+  var adh=document.getElementById('i-adh').value;
+  if(!lines.length){alert('Liste vide.');return;}
+  var b=db.batch();
+  lines.forEach(function(line){var parts=line.split(/[;,\t]/).map(function(p){return p.trim();});var nom=parts[0];var tel=parts[1]||'';if(!nom)return;b.set(db.collection('membres').doc(),{nom:nom,tel:tel,lieu:'',adhesion:adh,createdAt:firebase.firestore.FieldValue.serverTimestamp()});});
+  await b.commit();
+  document.getElementById('mimport').classList.remove('open');toast('✓ '+lines.length+' membre(s) importé(s)');
+}
+async function saveCfg(){
+  var montant=parseFloat(document.getElementById('cfg-amt').value)||2000,pin=document.getElementById('cfg-pin').value,superpin=document.getElementById('cfg-superpin').value;
+  var update={montant:montant};
+  if(pin&&pin.length===4&&/^\d+$/.test(pin))update.pin=pin;
+  if(superpin&&superpin.length===4&&/^\d+$/.test(superpin))update.superpin=superpin;
+  await db.collection('config').doc('app').set(update,{merge:true});
+  document.getElementById('mcfg').classList.remove('open');toast('✓ Paramètres sauvegardés');
+}
+/* ── DELETE ── */
+async function delV(id){if(!confirm('Supprimer ce versement ?'))return;await db.collection('versements').doc(id).delete();toast('Versement supprimé');}
+async function delD(id){if(!isSuperAdmin){toast('Accès refusé — supra admin requis.');return;}if(!confirm('Supprimer cette dépense ?'))return;await db.collection('depenses').doc(id).delete();toast('Dépense supprimée');}
+async function delM(id){if(!confirm('Supprimer ce membre ?'))return;await db.collection('membres').doc(id).delete();toast('Membre supprimé');}
+
+/* ── AUTO LAUNCH ── */
+(function(){var s=localStorage.getItem('adl8_cfg');if(s)try{launchApp(JSON.parse(s));}catch(e){localStorage.removeItem('adl8_cfg');}})();
+</script>
+<!-- MODAL SAISIE MENSUELLE -->
+<div class="mover" id="msaisie" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal" style="max-height:92vh" onclick="event.stopPropagation()">
+    <div class="mhdr">
+      <div class="mtitle"><i class="ti ti-calendar-plus" style="color:var(--g);margin-right:5px"></i>Saisir les cotisations</div>
+      <button class="xbtn" onclick="document.getElementById('msaisie').classList.remove('open')">×</button>
+    </div>
+    <div class="fr"><label class="flbl">Mois concerné</label><select class="fin" id="sm-mois" onchange="refreshSaisie()"></select></div>
+    <div class="fr"><label class="flbl">Montant par défaut (FCFA)</label><input class="fin" type="number" id="sm-def" value="2000" onchange="updateDefaultAmts()"></div>
+    <div style="display:flex;gap:7px;margin-bottom:12px">
+      <button class="btn btn-g" onclick="markAllPaid()" style="flex:1"><i class="ti ti-check-all"></i> Tous payés</button>
+      <button class="btn btn-out" onclick="clearAllSaisie()" style="flex:1"><i class="ti ti-x"></i> Tout effacer</button>
+    </div>
+    <div id="sm-list" style="max-height:40vh;overflow-y:auto;border:1px solid var(--b);border-radius:var(--rad)"></div>
+    <button class="sbm" style="background:var(--g);margin-top:12px" onclick="saveSaisie()"><i class="ti ti-device-floppy"></i> Enregistrer les cotisations</button>
+  </div>
+</div>
+</body>
+</html>
